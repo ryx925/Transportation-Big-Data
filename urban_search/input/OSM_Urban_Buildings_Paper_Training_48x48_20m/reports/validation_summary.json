@@ -1,0 +1,98 @@
+{
+  "tests_passed": 9,
+  "tests": [
+    "binary road target generation",
+    "byte-identical author prior",
+    "disjoint split seeds/layouts",
+    "blocked movement and reachable targets",
+    "Gym interface",
+    "occlusion before noise and discovery",
+    "four action mode and online holdout",
+    "seeded resets and stop",
+    "symmetric visibility and connected free space"
+  ],
+  "geography": {
+    "region": "Rotterdam Centrum: Coolsingel / Westblaak",
+    "center_lonlat": [
+      4.477,
+      51.919
+    ],
+    "crs": "EPSG:28992",
+    "bounds_m": [
+      91902.79323303647,
+      436635.8807049813,
+      92862.79323303647,
+      437595.8807049813
+    ],
+    "grid_shape": [
+      48,
+      48
+    ],
+    "cell_m": 20,
+    "roads": 299,
+    "road_length_km": 19.149633489067565,
+    "building_features": 1029,
+    "building_area_fraction": 0.4223645093928713,
+    "building_cells": 972,
+    "navigable_cells": 1131,
+    "excluded_free_island_cells": 201,
+    "raw_road_cells": 1141,
+    "eligible_target_cells": 683,
+    "starts_rc": [
+      [
+        2,
+        3
+      ],
+      [
+        45,
+        45
+      ]
+    ],
+    "osm_timestamp": {
+      "timestamp_osm_base": "2026-10-31T16:57:06Z",
+      "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+    },
+    "relation_errors": [],
+    "width_sources": {
+      "class_default_assumed": 187,
+      "lanes": 106,
+      "width": 6
+    },
+    "obstruction_model": "2D opaque raster buildings with footprint fraction >=0.50; conservative low-flight abstraction, no height/3D calibration",
+    "attribution": "© OpenStreetMap contributors; ODbL 1.0; https://www.openstreetmap.org/copyright"
+  },
+  "visibility_example": {
+    "drone_rc": [
+      30,
+      42
+    ],
+    "visible_free_cells": 45,
+    "hidden_free_cells": 47
+  },
+  "training": {
+    "mode": "smoke",
+    "timesteps": 512,
+    "gradient_updates": 120,
+    "last_loss": 5.439247615868226e-05,
+    "finite_loss": true,
+    "parameters_changed": true,
+    "q_network_parameter_count": 2544805,
+    "elapsed_seconds": 8.69319409999298,
+    "reload_action": 4,
+    "reload_q_shape": [
+      1,
+      5
+    ],
+    "versions": {
+      "torch": "2.5.1+cpu",
+      "stable_baselines3": "2.6.0",
+      "gymnasium": "1.1.1"
+    },
+    "claims": "Interface/gradient/save-reload validation only"
+  },
+  "limitations": [
+    "2D grid occlusion, no 3D camera or flight-height calibration",
+    "Same urban geography in all three splits",
+    "No full 10-million-step training; no converged model claimed"
+  ]
+}

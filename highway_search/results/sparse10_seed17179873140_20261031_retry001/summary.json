@@ -1,0 +1,354 @@
+{
+  "experiment": "one_sparse_scene_frozen_model_probe",
+  "scenario_seed": 17179873140,
+  "seed_family": 4,
+  "seed_search_index": 3956,
+  "seed_selection_rule": "first index >=0 with round(Normal(100,30)) == requested count; no inference used for selection",
+  "episode_seed": 1234,
+  "n_objects": 10,
+  "road_cells": 369,
+  "target_road_fraction": 0.02710027100271003,
+  "scenario_details": {
+    "n_objects": 10,
+    "n_patches": 4,
+    "centers_rc": [
+      [
+        6,
+        13
+      ],
+      [
+        27,
+        12
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        26,
+        18
+      ]
+    ],
+    "covariance_indices": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  "model_sha256": "b49f9d6a19dd7b2182927b8b8a63ec7766ea8cadbb1af0a284437143f39f0ee4",
+  "model_selection_training_step": 3752496,
+  "model_training_stop_step": 4362984,
+  "deterministic": true,
+  "training_performed": false,
+  "initial_found": 0,
+  "found": 10,
+  "missed": 0,
+  "found_fraction": 1.0,
+  "reward": 172.5,
+  "path_m": 1100.0,
+  "steps": 56,
+  "valid_moves": 55,
+  "invalid_moves": 0,
+  "land_actions": 1,
+  "stop_reason": "LAND",
+  "remaining_battery": 63.79999999999984,
+  "battery_exhausted": false,
+  "road_coverage": 0.5663956639566395,
+  "start_rc": [
+    36,
+    0
+  ],
+  "end_rc": [
+    4,
+    11
+  ],
+  "path_rc": [
+    [
+      36,
+      0
+    ],
+    [
+      36,
+      1
+    ],
+    [
+      36,
+      2
+    ],
+    [
+      36,
+      3
+    ],
+    [
+      36,
+      4
+    ],
+    [
+      35,
+      4
+    ],
+    [
+      35,
+      5
+    ],
+    [
+      35,
+      6
+    ],
+    [
+      34,
+      6
+    ],
+    [
+      34,
+      7
+    ],
+    [
+      33,
+      7
+    ],
+    [
+      33,
+      8
+    ],
+    [
+      33,
+      9
+    ],
+    [
+      32,
+      9
+    ],
+    [
+      32,
+      10
+    ],
+    [
+      31,
+      10
+    ],
+    [
+      31,
+      11
+    ],
+    [
+      30,
+      11
+    ],
+    [
+      29,
+      11
+    ],
+    [
+      28,
+      11
+    ],
+    [
+      28,
+      12
+    ],
+    [
+      27,
+      12
+    ],
+    [
+      27,
+      13
+    ],
+    [
+      26,
+      13
+    ],
+    [
+      26,
+      14
+    ],
+    [
+      25,
+      14
+    ],
+    [
+      25,
+      15
+    ],
+    [
+      24,
+      15
+    ],
+    [
+      23,
+      15
+    ],
+    [
+      23,
+      16
+    ],
+    [
+      22,
+      16
+    ],
+    [
+      22,
+      17
+    ],
+    [
+      21,
+      17
+    ],
+    [
+      20,
+      17
+    ],
+    [
+      19,
+      17
+    ],
+    [
+      18,
+      17
+    ],
+    [
+      17,
+      17
+    ],
+    [
+      16,
+      17
+    ],
+    [
+      15,
+      17
+    ],
+    [
+      14,
+      17
+    ],
+    [
+      13,
+      17
+    ],
+    [
+      12,
+      17
+    ],
+    [
+      11,
+      17
+    ],
+    [
+      10,
+      17
+    ],
+    [
+      9,
+      17
+    ],
+    [
+      9,
+      16
+    ],
+    [
+      8,
+      16
+    ],
+    [
+      8,
+      15
+    ],
+    [
+      7,
+      15
+    ],
+    [
+      6,
+      15
+    ],
+    [
+      6,
+      14
+    ],
+    [
+      5,
+      14
+    ],
+    [
+      5,
+      13
+    ],
+    [
+      4,
+      13
+    ],
+    [
+      4,
+      12
+    ],
+    [
+      4,
+      11
+    ]
+  ],
+  "true_found_rc": [
+    [
+      1,
+      9
+    ],
+    [
+      6,
+      11
+    ],
+    [
+      6,
+      12
+    ],
+    [
+      6,
+      14
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      24,
+      18
+    ],
+    [
+      25,
+      16
+    ],
+    [
+      27,
+      11
+    ],
+    [
+      28,
+      13
+    ],
+    [
+      29,
+      11
+    ]
+  ],
+  "missed_rc": [],
+  "false_positive_found_rc": [
+    [
+      27,
+      10
+    ],
+    [
+      29,
+      12
+    ],
+    [
+      40,
+      0
+    ]
+  ],
+  "heldout_exact_layout_duplicate": false,
+  "all_paths_within_corridor": true,
+  "sensor": "original sigma=.2, FP=.0001, FN=.05, 11x11 FOV",
+  "prior": "original sigma=.5, FP=.001, FN=.20; 12x12 block prior",
+  "notes": "Single unusually sparse synthetic scenario on the training geography; no average-performance claim."
+}

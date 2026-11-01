@@ -1,0 +1,49 @@
+{
+  "train_episodes": 10000,
+  "validation_episodes": 120,
+  "test_episodes": 1000,
+  "grid": [
+    48,
+    48
+  ],
+  "cell_size_m": 20,
+  "observations": {
+    "local_map": [
+      3,
+      11,
+      11
+    ],
+    "global_map": [
+      3,
+      32,
+      32
+    ],
+    "flying_time": [
+      1
+    ]
+  },
+  "checks_passed": 7,
+  "author_four_action_parameters": 2544548,
+  "smoke_training": {
+    "mode": "smoke",
+    "timesteps": 512,
+    "gradient_updates": 120,
+    "last_loss": 0.47745999693870544,
+    "finite_loss": true,
+    "parameters_changed": true,
+    "q_network_parameter_count": 2544805,
+    "elapsed_seconds": 20.74524620000011,
+    "reload_action": 4,
+    "reload_q_shape": [
+      1,
+      5
+    ],
+    "versions": {
+      "torch": "2.5.1+cpu",
+      "stable_baselines3": "2.6.0",
+      "gymnasium": "1.1.1"
+    },
+    "claims": "Interface/gradient/save-reload validation only"
+  },
+  "all_layouts_unique": true
+}

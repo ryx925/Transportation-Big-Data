@@ -1,0 +1,8 @@
+{
+  "source_package": "OSM_Urban_Buildings_Paper_Training_48x48_20m",
+  "working_dataset": "urban_density10_20_20261101",
+  "base_generator_modified": false,
+  "urban_environment_modified": false,
+  "prepared_by_sha256": "88d33b4c4ac9a4b66be88e60a3ceda89af46f3e04fe347bba5f432dc69c083df",
+  "original_archive_sha256": "84e368192f404ee44aed8ed9ebacfef25ec38f3416fc81b07fc02e52a0e04cb2"
+}

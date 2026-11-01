@@ -1,0 +1,22 @@
+test_prior_matches_author_algorithm_byte_for_byte (test_training_data.DatasetContract.test_prior_matches_author_algorithm_byte_for_byte) ... ok
+test_splits_are_disjoint (test_training_data.DatasetContract.test_splits_are_disjoint) ... ok
+test_targets_are_unique_binary_road_cells (test_training_data.DatasetContract.test_targets_are_unique_binary_road_cells) ... ok
+test_boundary_is_blocked_but_nonroad_is_not_a_nofly_zone (test_training_data.EnvironmentContract.test_boundary_is_blocked_but_nonroad_is_not_a_nofly_zone) ... ok
+test_observation_and_gym_contract (test_training_data.EnvironmentContract.test_observation_and_gym_contract) ... C:\Users\GuoJianYu\Documents\Codex\2026-10-30\uav-based-path-planning-for-efficient\work\train_runtime\Lib\site-packages\matplotlib\_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+C:\Users\GuoJianYu\Documents\Codex\2026-10-30\uav-based-path-planning-for-efficient\work\train_runtime\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+C:\Users\GuoJianYu\Documents\Codex\2026-10-30\uav-based-path-planning-for-efficient\work\train_runtime\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+C:\Users\GuoJianYu\Documents\Codex\2026-10-30\uav-based-path-planning-for-efficient\work\train_runtime\Lib\site-packages\matplotlib\_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+C:\Users\GuoJianYu\Documents\Codex\2026-10-30\uav-based-path-planning-for-efficient\work\train_runtime\Lib\site-packages\stable_baselines3\common\env_checker.py:76: UserWarning: The minimal resolution for an image is 36x36 for the default `CnnPolicy`. You might need to use a custom features extractor cf. https://stable-baselines3.readthedocs.io/en/master/guide/custom_policy.html
+  warnings.warn(
+ok
+test_original_four_action_mode_and_online_holdout (test_training_data.EnvironmentContract.test_original_four_action_mode_and_online_holdout) ... ok
+test_seeded_reset_and_stop (test_training_data.EnvironmentContract.test_seeded_reset_and_stop) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 12.983s
+
+OK

@@ -1,0 +1,10 @@
+# Use Python 3.12. Install a compatible torch CPU/CUDA build first.
+torch==2.5.1
+stable-baselines3==2.6.0
+gymnasium==1.1.1
+numpy>=1.26,<3
+scipy==1.15.3
+scikit-image==0.25.2
+PyYAML==6.0.2
+matplotlib==3.10.1
+shapely==2.1.2

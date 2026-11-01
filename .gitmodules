@@ -1,0 +1,3 @@
+[submodule "rl_drone_object_search"]
+	path = rl_drone_object_search
+	url = https://github.com/WUR-ABE/rl_drone_object_search.git

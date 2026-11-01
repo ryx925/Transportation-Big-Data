@@ -1,0 +1,24 @@
+Training mode=smoke, steps=512, envs=1
+C:\Users\GuoJianYu\Documents\Codex\2026-10-30\uav-based-path-planning-for-efficient\work\train_runtime\Lib\site-packages\stable_baselines3\common\base_class.py:876: UserWarning: algo._dump_logs() is deprecated in favor of algo.dump_logs(). It will be removed in SB3 v2.7.0
+  warnings.warn("algo._dump_logs() is deprecated in favor of algo.dump_logs(). It will be removed in SB3 v2.7.0")
+{
+  "mode": "smoke",
+  "timesteps": 512,
+  "gradient_updates": 120,
+  "last_loss": 0.47745999693870544,
+  "finite_loss": true,
+  "parameters_changed": true,
+  "q_network_parameter_count": 2544805,
+  "elapsed_seconds": 20.74524620000011,
+  "reload_action": 4,
+  "reload_q_shape": [
+    1,
+    5
+  ],
+  "versions": {
+    "torch": "2.5.1+cpu",
+    "stable_baselines3": "2.6.0",
+    "gymnasium": "1.1.1"
+  },
+  "claims": "Interface/gradient/save-reload validation only"
+}

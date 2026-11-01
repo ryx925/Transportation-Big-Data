@@ -1,0 +1,37 @@
+[
+  {
+    "check": "source",
+    "exit_code": 0,
+    "log": "source.log"
+  },
+  {
+    "check": "01_learning_glyphs",
+    "exit_code": 0,
+    "log": "01_learning_glyphs.log"
+  },
+  {
+    "check": "01_learning_collisions",
+    "exit_code": 0,
+    "log": "01_learning_collisions.log"
+  },
+  {
+    "check": "02_diagnostics_glyphs",
+    "exit_code": 0,
+    "log": "02_diagnostics_glyphs.log"
+  },
+  {
+    "check": "02_diagnostics_collisions",
+    "exit_code": 0,
+    "log": "02_diagnostics_collisions.log"
+  },
+  {
+    "check": "03_routes_glyphs",
+    "exit_code": 0,
+    "log": "03_routes_glyphs.log"
+  },
+  {
+    "check": "03_routes_collisions",
+    "exit_code": 0,
+    "log": "03_routes_collisions.log"
+  }
+]

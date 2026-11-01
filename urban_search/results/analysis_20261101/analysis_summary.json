@@ -1,0 +1,202 @@
+{
+  "training": {
+    "status": "complete",
+    "smoke": false,
+    "timesteps": 4362984,
+    "gradient_updates": 3856000,
+    "loss": 0.2578034845646471,
+    "q_network_parameters": 2544805,
+    "elapsed_seconds": 32556.593151053003
+  },
+  "selected_training_step": 3472776,
+  "best_validation": {
+    "split": "validation",
+    "episodes": 120,
+    "deterministic": false,
+    "policy": "author_dqn",
+    "density_fraction_bounds": [
+      0.1,
+      0.2
+    ],
+    "object_count_bounds_inclusive": [
+      69,
+      136
+    ],
+    "milestone_rule": "After termination, final found fraction is carried forward",
+    "mean_found_fraction": 0.4267902106887515,
+    "std_found_fraction": 0.3128255096110809,
+    "mean_reward": 54.156796120424765,
+    "std_reward": 63.689533478785975,
+    "mean_path_m": 887.8333333333334,
+    "std_path_m": 796.5019988510195,
+    "mean_steps": 50.125,
+    "std_steps": 51.96646664400212,
+    "mean_road_coverage": 0.19269155685700343,
+    "std_road_coverage": 0.1228005598822869,
+    "mean_invalid_moves": 4.741666666666666,
+    "std_invalid_moves": 29.228309010598746,
+    "mean_battery_exhausted": 0.008333333333333333,
+    "std_battery_exhausted": 0.09128709291752769,
+    "timesteps": 3472776
+  },
+  "test": {
+    "split": "test",
+    "episodes": 1000,
+    "deterministic": true,
+    "policy": "author_dqn",
+    "density_fraction_bounds": [
+      0.1,
+      0.2
+    ],
+    "object_count_bounds_inclusive": [
+      69,
+      136
+    ],
+    "milestone_rule": "After termination, final found fraction is carried forward",
+    "mean_found_fraction": 0.4084364041717722,
+    "std_found_fraction": 0.32153199290993023,
+    "mean_reward": 29.05219638438967,
+    "std_reward": 102.90758140308021,
+    "mean_path_m": 933.28,
+    "std_path_m": 1076.9082472397417,
+    "mean_steps": 66.506,
+    "std_steps": 87.76815603174772,
+    "mean_road_coverage": 0.1812152269399707,
+    "std_road_coverage": 0.12117922507970992,
+    "mean_invalid_moves": 18.882,
+    "std_invalid_moves": 65.41516046926141,
+    "mean_battery_exhausted": 0.04,
+    "std_battery_exhausted": 0.19605723255834875
+  },
+  "median_found_fraction": 0.4584101382488479,
+  "q25_found_fraction": 0.008930669800235018,
+  "q75_found_fraction": 0.6842427053466015,
+  "zero_found_count": 247,
+  "full_found_count": 0,
+  "at_least_80_percent_count": 123,
+  "immediate_land_count": 236,
+  "immediate_land_zero_found_count": 221,
+  "battery_exhausted_count": 40,
+  "mean_found_excluding_immediate_land": 0.5336698737202753,
+  "low_found_early_land_count": 272,
+  "median_invalid_moves": 0.0,
+  "invalid_moves_exhausted_total": 10359,
+  "invalid_moves_all_total": 18882,
+  "decomposition": {
+    "found_fraction": 0.4084364041717722,
+    "visible_target_fraction": 0.4100922393259691,
+    "never_visible_fraction": 0.589907760674031,
+    "visible_but_not_found_fraction": 0.0016558351541969146,
+    "initial_found_fraction": 0.022105422249823845
+  },
+  "start_zones": {
+    "A": {
+      "episodes": 496,
+      "mean_found_fraction": 0.3093905447042192,
+      "mean_path_m": 813.8709677419355,
+      "immediate_land_count": 178,
+      "battery_exhausted_count": 15
+    },
+    "B": {
+      "episodes": 504,
+      "mean_found_fraction": 0.5059101071398403,
+      "mean_path_m": 1050.7936507936508,
+      "immediate_land_count": 58,
+      "battery_exhausted_count": 25
+    }
+  },
+  "validation_checkpoints": 435,
+  "first_validation": {
+    "split": "validation",
+    "episodes": 120,
+    "deterministic": false,
+    "policy": "author_dqn",
+    "density_fraction_bounds": [
+      0.1,
+      0.2
+    ],
+    "object_count_bounds_inclusive": [
+      69,
+      136
+    ],
+    "milestone_rule": "After termination, final found fraction is carried forward",
+    "mean_found_fraction": 0.023629764816974156,
+    "std_found_fraction": 0.051142206658101055,
+    "mean_reward": -5.846126387264039,
+    "std_reward": 9.216826205185617,
+    "mean_path_m": 116.0,
+    "std_path_m": 107.51900359682367,
+    "mean_steps": 11.458333333333334,
+    "std_steps": 9.505324322514749,
+    "mean_road_coverage": 0.04619326500732065,
+    "std_road_coverage": 0.023250732658116398,
+    "mean_invalid_moves": 4.658333333333333,
+    "std_invalid_moves": 6.636410684904265,
+    "mean_battery_exhausted": 0.0,
+    "std_battery_exhausted": 0.0,
+    "timesteps": 10008
+  },
+  "last_validation": {
+    "split": "validation",
+    "episodes": 120,
+    "deterministic": false,
+    "policy": "author_dqn",
+    "density_fraction_bounds": [
+      0.1,
+      0.2
+    ],
+    "object_count_bounds_inclusive": [
+      69,
+      136
+    ],
+    "milestone_rule": "After termination, final found fraction is carried forward",
+    "mean_found_fraction": 0.4159769407291954,
+    "std_found_fraction": 0.31396550144307744,
+    "mean_reward": 35.4733087951802,
+    "std_reward": 105.00250522654879,
+    "mean_path_m": 906.6666666666666,
+    "std_path_m": 923.9787306414964,
+    "mean_steps": 63.34166666666667,
+    "std_steps": 83.82539835254936,
+    "mean_road_coverage": 0.19015373352855053,
+    "std_road_coverage": 0.12164360384239274,
+    "mean_invalid_moves": 17.041666666666668,
+    "std_invalid_moves": 63.126842541819876,
+    "mean_battery_exhausted": 0.03333333333333333,
+    "std_battery_exhausted": 0.18025814045107522,
+    "timesteps": 4353480
+  },
+  "density_count_min": 69,
+  "density_count_max": 136,
+  "cases": [
+    {
+      "role": "immediate_land",
+      "scenario_index": 1,
+      "selection_rule": "first test index with steps=1 and found=0"
+    },
+    {
+      "role": "median",
+      "scenario_index": 715,
+      "selection_rule": "upper middle in full-sample found-fraction rank"
+    },
+    {
+      "role": "best_found",
+      "scenario_index": 55,
+      "selection_rule": "last in full-sample found-fraction rank"
+    },
+    {
+      "role": "battery_exhaustion",
+      "scenario_index": 103,
+      "selection_rule": "maximum invalid moves among battery-exhausted cases"
+    }
+  ],
+  "selected_model_sha256": "f412c675466521da064b755d06b1c112ebfc256fce5e410cee0c2e850db35670",
+  "test_data_sha256": "24a21cd3d645eefd0997a9127f73b3e2dfb6689b9cd47c05ce7430b7ada42b72",
+  "source_recomputed": {
+    "metrics": true,
+    "geometry_and_paths": true,
+    "visible_target_accounting": true,
+    "validation_selection": true,
+    "source_snapshot_hashes": true
+  }
+}

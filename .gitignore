@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+outputs/
+
+# Local environments, temporary files and generated training artifacts
+output/
+tmp/
+**/runs/
+*.pkl
+*.zip
+*.pt
+*.pth
+*.log
+.env
+.env.*
+!.env.example

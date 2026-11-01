@@ -1,0 +1,30 @@
+{
+  "grid": [
+    48,
+    48
+  ],
+  "cell_m": 20,
+  "road_cells": 369,
+  "allowed_cells": 640,
+  "buffer_only_cells": 271,
+  "portal_centers_rc": [
+    [
+      0,
+      8
+    ],
+    [
+      6,
+      47
+    ],
+    [
+      31,
+      47
+    ],
+    [
+      36,
+      0
+    ]
+  ],
+  "buffer": "one 3x3 morphological dilation, clipped to map; four-connected",
+  "start": "uniform choice among portal segment centers; author IN_START_ZONE"
+}

@@ -1,0 +1,31 @@
+{
+  "repository": "https://github.com/WUR-ABE/rl_drone_object_search",
+  "observed_git_tree_sha": "a900b36318ba0f1d563382f8a5268444a057c7b1",
+  "original_file_sha256": {
+    "drone_grid_env/__init__.py": "3ab759e5ab1ce5a3bb3bbb266d9332df3509f670f50aba43d6ee4282387d51f3",
+    "drone_grid_env/logger.py": "a1497e11660f0d79cfb649e067baef445addea345756c3c2d4fa3533ed5798a8",
+    "drone_grid_env/assets/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "drone_grid_env/envs/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "drone_grid_env/envs/action.py": "d1426c34fd9d1fda121094c14565f084d0f00fc4549a6bbf11b8cd4ba4550129",
+    "drone_grid_env/envs/drone.py": "06b245f7ef2ff2d3c1cee57f47d239e91585fa1301fa18234f85eb78b8eb5e66",
+    "drone_grid_env/envs/reward.py": "74e773cab54c10160fed75920502f7b27496862e469e7c40ebec494fc6542717",
+    "drone_grid_env/envs/state.py": "325ebfb0510f88394f7a849b99d1b57b64a5d963d9a0ba910c313bc8c86af817",
+    "drone_grid_env/envs/stopping_criteria.py": "e013305bc42d0b1eb7dc531dc4869aa3b754abf2f243d086beba25b38abe23a2",
+    "drone_grid_env/envs/utils.py": "ff664cbb793d5d3dc7b43b1989b7f6798cbe4c6e96a2ef9ab87fa3e56d2e5ea1",
+    "drone_grid_env/envs/world/__init__.py": "4fcb6ae25d137992d4f61118e819d38ea9e3c780838d8077598a799bd08ae5cf",
+    "drone_grid_env/envs/world/sim_world.py": "95a114c8a7307841eafd73d88f7c558459a983228ba301bdd2c06ff168692020",
+    "sb3_custom/__init__.py": "667d4a15b970b851e20d17510224670c14646cfb6d5a1e388ca6b9cc6da8bf41",
+    "sb3_custom/custom_dqn_algorithm.py": "acf0b21b9435c0f9fa937b5653573622520e526ea180e3adf2829521534a3d74",
+    "sb3_custom/policies/__init__.py": "4485e933a53069d440efbf36d4be1f806e36ae218506dc943997cb40230f16ba",
+    "sb3_custom/policies/local_global_feature_extractor.py": "680a99e0e3a88ea7c70c8de83286b66571d1db17ba3868fd410698f7f726bff1",
+    "sb3_custom/policies/local_global_softmax_scaling_policy.py": "744708d457c8825013c00ca50083779a88c23cc6085a783d98030344d7c8cbca",
+    "sb3_custom/policies/softmax_scaling_network.py": "4381fb6ce05b5a7e78c5be0e3261656644926eb3fa2874c2f1e3e664623d3e49"
+  },
+  "modified_files": {
+    "drone_grid_env/__init__.py": "Remove eager rendering/orthomosaic imports and default environment registration.",
+    "drone_grid_env/envs/utils.py": "Move optional rasterio import inside transform_polygon.",
+    "drone_grid_env/envs/world/sim_world.py": "Move optional KML import into the file-based-prior branch."
+  },
+  "license": "MIT",
+  "core_state_drone_reward_stopping_and_DQN_files_unmodified": true
+}

@@ -1,0 +1,13 @@
+{
+  "torch": "2.5.1+cpu",
+  "stable-baselines3": "2.6.0",
+  "gymnasium": "1.1.1",
+  "numpy": "2.3.5",
+  "scipy": "1.15.3",
+  "scikit-image": "0.25.2",
+  "PyYAML": "6.0.2",
+  "matplotlib": "3.10.1",
+  "shapely": "2.1.2",
+  "pandas": "3.0.1",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]"
+}

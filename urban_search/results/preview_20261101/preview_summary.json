@@ -1,0 +1,45 @@
+{
+  "region": "Rotterdam Centrum: Coolsingel / Westblaak",
+  "grid_shape": [
+    48,
+    48
+  ],
+  "cell_m": 20,
+  "extent_m": [
+    960,
+    960
+  ],
+  "building_features": 1029,
+  "road_features": 299,
+  "building_obstacle_cells": 972,
+  "navigable_cells": 1131,
+  "eligible_road_target_cells": 683,
+  "excluded_free_island_cells": 201,
+  "other_navigable_nonroad_cells": 448,
+  "starts_rc": [
+    [
+      2,
+      3
+    ],
+    [
+      45,
+      45
+    ]
+  ],
+  "visibility_example": {
+    "drone_rc": [
+      30,
+      42
+    ],
+    "visible_free_cells": 45,
+    "occluded_free_cells": 47,
+    "building_cells_in_window": 29
+  },
+  "checks": {
+    "all_62_archive_checksums_match": true,
+    "masks_and_threshold_consistent": true,
+    "all_navigable_cells_4_connected": true,
+    "starts_and_targets_in_navigable_area": true
+  },
+  "training_performed": false
+}

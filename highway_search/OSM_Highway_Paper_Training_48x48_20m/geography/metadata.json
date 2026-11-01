@@ -1,0 +1,50 @@
+{
+  "dataset": "OSM Kleinpolderplein road-search sample",
+  "created_date": "2026-10-30",
+  "center_wgs84_lon_lat": [
+    4.43885,
+    51.93088
+  ],
+  "crs_metric": "EPSG:28992",
+  "bbox_metric": [
+    89295.61921385225,
+    437991.0845658363,
+    90255.61921385225,
+    438951.0845658363
+  ],
+  "bbox_wgs84": [
+    4.43178005391145,
+    51.92650963442925,
+    4.445918607667778,
+    51.93524997047704
+  ],
+  "shape": [
+    48,
+    48
+  ],
+  "cell_size_m": 20,
+  "area_side_m": 960,
+  "area_km2": 0.9216,
+  "array_convention": "row 0 north, column 0 west",
+  "cell_center_formula": {
+    "x": "xmin + (col + 0.5)*20",
+    "y": "ymax - (row + 0.5)*20"
+  },
+  "osm_snapshot": "2026-10-30T11:05:05Z",
+  "source": "OpenStreetMap contributors via Overpass API",
+  "source_license": "ODbL 1.0",
+  "attribution": "© OpenStreetMap contributors",
+  "license_url": "https://www.openstreetmap.org/copyright",
+  "original_road_way_count": 501,
+  "motorway_way_count": 68,
+  "motorway_length_km": 8.66751423145445,
+  "estimated_road_union_area_m2": 52038.965873199304,
+  "road_cells": 369,
+  "width_sources": {
+    "assumed_3.5m_per_osm_lane": 68
+  },
+  "limitations": [
+    "OSM centerline buffers are estimated road surfaces, not surveyed boundaries.",
+    "Projected 2D layers do not model overpass occlusion."
+  ]
+}

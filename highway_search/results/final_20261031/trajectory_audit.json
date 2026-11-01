@@ -1,0 +1,5 @@
+{
+  "episodes_checked": 1000,
+  "all_paths_within_corridor": true,
+  "all_moves_cardinal": true
+}

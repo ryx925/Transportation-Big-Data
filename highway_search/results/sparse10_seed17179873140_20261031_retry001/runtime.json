@@ -1,0 +1,7 @@
+{
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "torch": "2.11.0+cu128",
+  "sb3": "2.6.0",
+  "device": "cuda",
+  "source_sha256": "d6ab477415f9b6ffbbce92b43545fdac6578d2e53df5f87418be5330093b4533"
+}

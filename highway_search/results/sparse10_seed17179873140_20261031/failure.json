@@ -1,0 +1,8 @@
+{
+  "status": "result_serialization_failed",
+  "reason": "NumPy int64 in summary could not be serialized by the JSON writer",
+  "scene_generation_completed": true,
+  "episode_execution_completed": true,
+  "result_saved": false,
+  "replay_with_identical_seed_and_frozen_model": "../sparse10_seed17179873140_20261031_retry001"
+}

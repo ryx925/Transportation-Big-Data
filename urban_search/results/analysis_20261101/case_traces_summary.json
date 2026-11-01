@@ -1,0 +1,50 @@
+[
+  {
+    "role": "immediate_land",
+    "scenario_index": 1,
+    "found": 0,
+    "n_objects": 97,
+    "path_m": 0.0,
+    "steps": 1,
+    "invalid_moves": 0,
+    "max_consecutive_invalid_actions": 0,
+    "last_action": 4,
+    "matches_original_test": true
+  },
+  {
+    "role": "median",
+    "scenario_index": 715,
+    "found": 57,
+    "n_objects": 124,
+    "path_m": 640.0,
+    "steps": 33,
+    "invalid_moves": 0,
+    "max_consecutive_invalid_actions": 0,
+    "last_action": 4,
+    "matches_original_test": true
+  },
+  {
+    "role": "best_found",
+    "scenario_index": 55,
+    "found": 89,
+    "n_objects": 90,
+    "path_m": 1500.0,
+    "steps": 76,
+    "invalid_moves": 0,
+    "max_consecutive_invalid_actions": 0,
+    "last_action": 4,
+    "matches_original_test": true
+  },
+  {
+    "role": "battery_exhaustion",
+    "scenario_index": 103,
+    "found": 29,
+    "n_objects": 97,
+    "path_m": 400.0,
+    "steps": 375,
+    "invalid_moves": 355,
+    "max_consecutive_invalid_actions": 355,
+    "last_action": 2,
+    "matches_original_test": true
+  }
+]

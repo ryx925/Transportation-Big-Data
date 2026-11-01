@@ -1,0 +1,41 @@
+{
+  "processes": 2,
+  "reset_shapes": {
+    "flying_time": [
+      2,
+      1
+    ],
+    "global_map": [
+      2,
+      3,
+      32,
+      32
+    ],
+    "local_map": [
+      2,
+      3,
+      11,
+      11
+    ]
+  },
+  "step_shapes": {
+    "flying_time": [
+      2,
+      1
+    ],
+    "global_map": [
+      2,
+      3,
+      32,
+      32
+    ],
+    "local_map": [
+      2,
+      3,
+      11,
+      11
+    ]
+  },
+  "finite_rewards": true,
+  "status": "passed"
+}

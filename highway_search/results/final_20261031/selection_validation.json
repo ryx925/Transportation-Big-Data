@@ -1,0 +1,22 @@
+{
+  "split": "validation",
+  "episodes": 120,
+  "deterministic": false,
+  "policy": "author_dqn",
+  "milestone_rule": "After termination, final found fraction is carried forward",
+  "mean_found_fraction": 0.9132293131724906,
+  "std_found_fraction": 0.08846657041028404,
+  "mean_reward": 140.6148776844415,
+  "std_reward": 24.423596830399603,
+  "mean_path_m": 1244.8333333333333,
+  "std_path_m": 551.5569762401847,
+  "mean_steps": 63.36666666666667,
+  "std_steps": 27.696716831590344,
+  "mean_road_coverage": 0.5938798554652214,
+  "std_road_coverage": 0.12235833241991832,
+  "mean_invalid_moves": 0.125,
+  "std_invalid_moves": 1.0416736694442483,
+  "mean_battery_exhausted": 0.0,
+  "std_battery_exhausted": 0.0,
+  "timesteps": 3752496
+}

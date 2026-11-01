@@ -1,0 +1,21 @@
+{
+  "mode": "smoke",
+  "timesteps": 512,
+  "gradient_updates": 120,
+  "last_loss": 5.439247615868226e-05,
+  "finite_loss": true,
+  "parameters_changed": true,
+  "q_network_parameter_count": 2544805,
+  "elapsed_seconds": 8.69319409999298,
+  "reload_action": 4,
+  "reload_q_shape": [
+    1,
+    5
+  ],
+  "versions": {
+    "torch": "2.5.1+cpu",
+    "stable_baselines3": "2.6.0",
+    "gymnasium": "1.1.1"
+  },
+  "claims": "Interface/gradient/save-reload validation only"
+}

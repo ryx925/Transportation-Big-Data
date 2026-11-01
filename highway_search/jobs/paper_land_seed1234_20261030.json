@@ -1,0 +1,25 @@
+{
+  "status": "interrupted_then_resumed",
+  "output": "/mnt/d/Transportation Big Data/highway_search/runs/paper_land_seed1234_20261030",
+  "source_sha256": {
+    "adapter.py": "251f759cab4951bf68b3cb1a505f566e47a60847e5dff29b60b947d707c073ad",
+    "run.py": "63472ac51530077f14161d7816ec1ba4d9c3cae1a8e5bca18a69edb38a67a31b",
+    "checks.py": "96d2ceb475bc46ede410b8e74e6d39975786dd0da38a334082a066c7846a503e",
+    "launch.py": "207f5e08f9cada131ee6a9883495936089cde2680a8388fa5270393fbd504b83"
+  },
+  "supervisor_pid": 744,
+  "started_unix": 1793361942.3064296,
+  "training_pid": 745,
+  "command": [
+    "/home/gollie/.venvs/qwen3-trip-chain/bin/python",
+    "-u",
+    "/mnt/d/Transportation Big Data/highway_search/experiment/run.py",
+    "--stop-mode",
+    "land",
+    "--device",
+    "cuda",
+    "--output",
+    "/mnt/d/Transportation Big Data/highway_search/runs/paper_land_seed1234_20261030"
+  ],
+  "continued_by_windows_task": "HighwayDQN_Resume001"
+}

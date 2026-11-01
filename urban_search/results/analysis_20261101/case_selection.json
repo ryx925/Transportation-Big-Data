@@ -1,0 +1,22 @@
+[
+  {
+    "role": "immediate_land",
+    "scenario_index": 1,
+    "selection_rule": "first test index with steps=1 and found=0"
+  },
+  {
+    "role": "median",
+    "scenario_index": 715,
+    "selection_rule": "upper middle in full-sample found-fraction rank"
+  },
+  {
+    "role": "best_found",
+    "scenario_index": 55,
+    "selection_rule": "last in full-sample found-fraction rank"
+  },
+  {
+    "role": "battery_exhaustion",
+    "scenario_index": 103,
+    "selection_rule": "maximum invalid moves among battery-exhausted cases"
+  }
+]

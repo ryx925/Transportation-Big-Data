@@ -1,0 +1,167 @@
+{
+  "paper": {
+    "doi": "10.1016/j.compag.2025.110651",
+    "source_pdf_basename": "1-s2.0-S0168169925007574-main.pdf",
+    "source_pdf_sha256": "9cba428c425acc388e0691215fcc070036318f7bdbf314f4fd1a02df69ee2cd4",
+    "pages": 14
+  },
+  "consistent_with_author_code": {
+    "grid": [
+      48,
+      48
+    ],
+    "fov": [
+      11,
+      11
+    ],
+    "prior_coarse": [
+      12,
+      12
+    ],
+    "object_map": "bool, one target per occupied cell",
+    "global_centered_before_pooling": [
+      95,
+      95
+    ],
+    "global_after_block_reduce": [
+      3,
+      32,
+      32
+    ],
+    "global_channels": [
+      "prior",
+      "no_fly_or_outside",
+      "already_found"
+    ],
+    "local_shape": [
+      3,
+      11,
+      11
+    ],
+    "local_channels": [
+      "current_detections",
+      "no_fly_or_outside",
+      "already_found"
+    ],
+    "flying_time_shape": [
+      1
+    ],
+    "all_observation_dtypes": "uint8",
+    "observation_range": [
+      0,
+      255
+    ],
+    "global_pool_kernel": 3,
+    "prior_block_mean_kernel": 4,
+    "prior_quantization": "Mean of 0/255 blocks -> uint8 truncation -> 4x nearest repeat",
+    "observation_uncertainty": {
+      "position_sigma_cells": 0.2,
+      "fp_probability_per_cell": 0.0001,
+      "fn_fraction": 0.05
+    },
+    "prior_uncertainty": {
+      "position_sigma_cells": 0.5,
+      "fp_probability_per_cell": 0.001,
+      "fn_fraction": 0.2
+    },
+    "initial_budget": 75,
+    "budget_per_flying_action": 0.2,
+    "budget_per_landing": 0.2,
+    "reward": {
+      "new_true_target": "200/N",
+      "new_false_target": 0,
+      "valid_move": -0.5,
+      "invalid_move": -1,
+      "empty_budget_additional": -150
+    },
+    "architecture": "two separate Conv(3->16,5)+ReLU, Conv(16->16,5)+ReLU branches; concatenate budget; FC256,256,256; action outputs",
+    "DQN": {
+      "learning_rate": 3e-05,
+      "gamma": 0.95,
+      "tau": 0.005,
+      "batch_size": 128,
+      "replay_buffer": 50000,
+      "learning_starts": 25000,
+      "softmax_temperature": 0.1,
+      "total_steps": 10000000,
+      "n_envs": 12,
+      "train_freq": 12,
+      "gradient_steps": 128,
+      "target_update_interval": 1
+    },
+    "validation_episodes": 120,
+    "heldout_test_episodes": 1000
+  },
+  "paper_and_code_differences": [
+    "Table 1 FP/FN labels and values conflict; use author stopping_criteria YAML, not a silent mixture.",
+    "Table 3 moderate position sigma is 0.05 but author default land/all_objects YAML uses 0.2; this package follows author YAML.",
+    "95/3 is noninteger; actual author block_reduce uses padded ceil and returns 32, not floor 31.",
+    "Author reward YAML normalizes target rewards as 200/N; this is preserved."
+  ],
+  "intentional_task_adaptations": [
+    "OSM highway/ramps replace square agricultural target support.",
+    "20m cells instead of real-image experiment 1m cells; scene size 960m, abstract FOV 220m.",
+    "Gaussian centers constrained to road cells; target probabilities conditioned on road coverage fraction.",
+    "One target is a 20m affected road region, not an individual fine crack.",
+    "Scenario generation has a tiny probability floor for numerical stability and rejects duplicate heldout layouts.",
+    "Independent stored scenario/prior seeds allow reproducibility; observation noise is sampled during interaction.",
+    "Headless wrapper avoids rendering/image dependencies while retaining core author transitions/state/reward.",
+    "Fixed 10000 train scenarios are an engineering choice; full training defaults to online sampling."
+  ],
+  "not_claimed": [
+    "real detected damage",
+    "cross-geographical generalization",
+    "physically calibrated crack sensing at 220m FOV",
+    "airspace/obstacle compliance",
+    "overpass occlusion handling",
+    "full paper training convergence"
+  ],
+  "smoke_settings": {
+    "steps": 512,
+    "envs": 1,
+    "warmup": 32,
+    "buffer": 1024,
+    "batch": 16,
+    "train_freq": 4,
+    "gradient_steps": 1
+  },
+  "verification": {
+    "mode": "smoke",
+    "timesteps": 512,
+    "gradient_updates": 120,
+    "last_loss": 0.47745999693870544,
+    "finite_loss": true,
+    "parameters_changed": true,
+    "q_network_parameter_count": 2544805,
+    "elapsed_seconds": 20.74524620000011,
+    "reload_action": 4,
+    "reload_q_shape": [
+      1,
+      5
+    ],
+    "versions": {
+      "torch": "2.5.1+cpu",
+      "stable_baselines3": "2.6.0",
+      "gymnasium": "1.1.1"
+    },
+    "claims": "Interface/gradient/save-reload validation only"
+  },
+  "four_action_Q_network_parameter_count_verified": 2544548,
+  "verified_unmodified_author_files": [
+    "drone_grid_env/logger.py",
+    "drone_grid_env/assets/__init__.py",
+    "drone_grid_env/envs/__init__.py",
+    "drone_grid_env/envs/action.py",
+    "drone_grid_env/envs/drone.py",
+    "drone_grid_env/envs/reward.py",
+    "drone_grid_env/envs/state.py",
+    "drone_grid_env/envs/stopping_criteria.py",
+    "drone_grid_env/envs/world/__init__.py",
+    "sb3_custom/__init__.py",
+    "sb3_custom/custom_dqn_algorithm.py",
+    "sb3_custom/policies/__init__.py",
+    "sb3_custom/policies/local_global_feature_extractor.py",
+    "sb3_custom/policies/local_global_softmax_scaling_policy.py",
+    "sb3_custom/policies/softmax_scaling_network.py"
+  ]
+}

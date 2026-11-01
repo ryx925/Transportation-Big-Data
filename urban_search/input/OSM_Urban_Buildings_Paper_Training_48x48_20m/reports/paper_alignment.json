@@ -1,0 +1,37 @@
+{
+  "paper": "https://doi.org/10.1016/j.compag.2025.110651",
+  "author_code": "https://github.com/WUR-ABE/rl_drone_object_search",
+  "retained": [
+    "48x48 binary target map",
+    "11x11 detector FOV",
+    "12x12 noisy prior and uint8 block mean",
+    "author drone-centric local/global state builder",
+    "author normalized reward, action numbering, battery and stopping logic",
+    "author CustomDQN and softmax policy/CNN/hyperparameters"
+  ],
+  "extensions": [
+    "20m urban road cells",
+    "50% building fraction threshold for opaque blocked cells",
+    "largest free 4-connected component retained",
+    "target support conditioned on reachable estimated road area",
+    "line-of-sight masked before detector noise and after noisy detections",
+    "UrbanDrone blocks no-fly destinations and reports visible-only coverage",
+    "start zones reduced to free 1x1 locations"
+  ],
+  "policy_shapes": {
+    "local_map": [
+      3,
+      11,
+      11
+    ],
+    "global_map": [
+      3,
+      32,
+      32
+    ],
+    "flying_time": [
+      1
+    ]
+  },
+  "vendor_core_modified": false
+}
