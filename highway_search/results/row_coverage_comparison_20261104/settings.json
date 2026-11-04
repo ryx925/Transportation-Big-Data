@@ -1,0 +1,15 @@
+{
+  "test_episodes": 1000,
+  "fov_cells": 11,
+  "grid_m": 20,
+  "row_policy": "geometry-only clipped FoV-width boustrophedon with BFS connectors and geometric gap completion",
+  "orientation_rule": "minimum complete geometric route length among 8 sweep orders for each start",
+  "stop_rule": "row: complete geometric road coverage then LAND; DQN: frozen learned LAND",
+  "maximum_actions": 375,
+  "land_in_action_count": true,
+  "curve_rule": "step0 includes initial detections; after stopping carry final discovery forward",
+  "dqn_sha256": "b49f9d6a19dd7b2182927b8b8a63ec7766ea8cadbb1af0a284437143f39f0ee4",
+  "test_sha256": "15e5a0a865dc09a80e18d1d8522b0cd6e8300923a36bdcd53fc54286c1cfa2dc",
+  "not_exact_fields2cover_binary": true,
+  "target_map_used_by_planner": "public road geometry only, no disease or prior"
+}

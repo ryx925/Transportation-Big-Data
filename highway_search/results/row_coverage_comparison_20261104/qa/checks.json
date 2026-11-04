@@ -1,0 +1,27 @@
+[
+  {
+    "check": "source",
+    "exit_code": 0,
+    "log": "source.log"
+  },
+  {
+    "check": "01_comparison_glyphs",
+    "exit_code": 0,
+    "log": "01_comparison_glyphs.log"
+  },
+  {
+    "check": "01_comparison_collisions",
+    "exit_code": 0,
+    "log": "01_comparison_collisions.log"
+  },
+  {
+    "check": "02_routes_glyphs",
+    "exit_code": 0,
+    "log": "02_routes_glyphs.log"
+  },
+  {
+    "check": "02_routes_collisions",
+    "exit_code": 0,
+    "log": "02_routes_collisions.log"
+  }
+]

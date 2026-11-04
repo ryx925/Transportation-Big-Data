@@ -1,0 +1,7 @@
+{
+  "paired_scenes": 12,
+  "same_scenes_starts_initial_detections": true,
+  "all_dqn_terminal_metrics_and_routes_reproduce_frozen_results": true,
+  "all_paths_legal_and_cardinal": true,
+  "all_step_distance_coverage_accounting_passed": true
+}

@@ -1,0 +1,126 @@
+{
+  "row_coverage": {
+    "episodes": 12,
+    "mean_found_fraction": 1.0,
+    "std_found_fraction": 0.0,
+    "mean_steps": 249.75,
+    "std_steps": 4.309081319513687,
+    "mean_path_m": 4975.0,
+    "std_path_m": 86.18162639027373,
+    "mean_movement_steps": 248.75,
+    "std_movement_steps": 4.309081319513687,
+    "mean_invalid_moves": 0.0,
+    "std_invalid_moves": 0.0,
+    "mean_road_coverage": 1.0,
+    "std_road_coverage": 0.0,
+    "mean_battery_exhausted": 0.0,
+    "std_battery_exhausted": 0.0,
+    "mean_reward": 71.17724867724867,
+    "std_reward": 11.659321407603759,
+    "found_at_50": {
+      "mean": 0.40120426155547273,
+      "std": 0.25378933388280794
+    },
+    "found_at_100": {
+      "mean": 0.5516005823689495,
+      "std": 0.26122666208866896
+    },
+    "found_at_200": {
+      "mean": 0.9647629956908307,
+      "std": 0.08232433383577302
+    },
+    "found_at_300": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "found_at_375": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "reached_80": 12,
+    "mean_first_80_among_reached": 133.75,
+    "reached_90": 12,
+    "mean_first_90_among_reached": 157.08333333333334,
+    "all_found_episodes": 12,
+    "population_mean_reaches_80_at": 167,
+    "population_mean_reaches_90_at": 175
+  },
+  "dqn": {
+    "episodes": 12,
+    "mean_found_fraction": 0.9516433542561525,
+    "std_found_fraction": 0.05134217625015492,
+    "mean_steps": 106.25,
+    "std_steps": 88.11988218537083,
+    "mean_path_m": 2106.6666666666665,
+    "std_path_m": 1767.9435065703435,
+    "mean_movement_steps": 105.33333333333333,
+    "std_movement_steps": 88.39717532851719,
+    "mean_invalid_moves": 0.0,
+    "std_invalid_moves": 0.0,
+    "mean_road_coverage": 0.6924119241192411,
+    "std_road_coverage": 0.1407341413058,
+    "mean_battery_exhausted": 0.08333333333333333,
+    "std_battery_exhausted": 0.28867513459481287,
+    "mean_reward": 120.7142528618125,
+    "std_reward": 84.10659318539963,
+    "found_at_50": {
+      "mean": 0.6829387289015062,
+      "std": 0.2028621789746861
+    },
+    "found_at_100": {
+      "mean": 0.9165977704849979,
+      "std": 0.08148829847605041
+    },
+    "found_at_200": {
+      "mean": 0.9516433542561525,
+      "std": 0.05134217625015492
+    },
+    "found_at_300": {
+      "mean": 0.9516433542561525,
+      "std": 0.05134217625015492
+    },
+    "found_at_375": {
+      "mean": 0.9516433542561525,
+      "std": 0.05134217625015492
+    },
+    "reached_80": 12,
+    "mean_first_80_among_reached": 67.58333333333333,
+    "reached_90": 10,
+    "mean_first_90_among_reached": 75.5,
+    "all_found_episodes": 1,
+    "population_mean_reaches_80_at": 59,
+    "population_mean_reaches_90_at": 94
+  },
+  "paired_differences_dqn_minus_row": {
+    "found_fraction": {
+      "mean": -0.048356645743847515,
+      "paired_scene_bootstrap95": [
+        -0.07789563838150779,
+        -0.02358219531268364
+      ],
+      "positive": 0,
+      "zero": 1,
+      "negative": 11
+    },
+    "steps": {
+      "mean": -143.5,
+      "paired_scene_bootstrap95": [
+        -177.83541666666667,
+        -91.5
+      ],
+      "positive": 1,
+      "zero": 0,
+      "negative": 11
+    },
+    "path_m": {
+      "mean": -2868.3333333333335,
+      "paired_scene_bootstrap95": [
+        -3556.708333333333,
+        -1825.0
+      ],
+      "positive": 1,
+      "zero": 0,
+      "negative": 11
+    }
+  }
+}
