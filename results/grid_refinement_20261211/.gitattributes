@@ -1,2 +1,4 @@
+# Preserve exact archived bytes on Windows and Linux for SHA256 verification.
+* -text
 # Matplotlib emits trailing spaces inside SVG path data; preserve source hashes.
 figures/*.svg -whitespace
