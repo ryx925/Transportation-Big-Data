@@ -1,0 +1,16 @@
+{
+  "episodes": 1000,
+  "pairing_verified": true,
+  "dqn": {
+    "mean_found_fraction": 0.06062992713404468,
+    "mean_steps": 14.993,
+    "mean_path_m": 112.8,
+    "mean_road_coverage": 0.015563017880505887
+  },
+  "row_coverage": {
+    "mean_found_fraction": 0.23433408532350775,
+    "mean_steps": 750.0,
+    "mean_path_m": 7500.0,
+    "mean_road_coverage": 0.27785085041430435
+  }
+}

@@ -13,7 +13,7 @@ DELTAS = ((0, -1), (0, 1), (-1, 0), (1, 0))
 
 
 class RowCoveragePlanner:
-    def __init__(self, allowed, target, fov=11):
+    def __init__(self, allowed, target, fov=5):
         self.allowed = np.asarray(allowed, bool).copy()
         self.target = np.asarray(target, bool).copy()
         assert fov % 2 == 1 and np.all(~self.target | self.allowed)

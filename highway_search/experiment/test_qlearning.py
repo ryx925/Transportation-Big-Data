@@ -9,7 +9,7 @@ from qlearning import ObservationEncoder, QLearningAgent, CorridorEnv, evaluate_
 
 
 def blank_obs():
-    return {'local_map':np.zeros((3,11,11),np.uint8),
+    return {'local_map':np.zeros((3,5,5),np.uint8),
             'global_map':np.zeros((3,32,32),np.uint8),
             'flying_time':np.array([255],np.uint8)}
 
@@ -41,7 +41,7 @@ class QLearningContracts(unittest.TestCase):
         self.assertEqual(enc.features(obs)[1],8)
         self.assertEqual(enc.features(obs)[-1],5)
         before=enc.encode(obs)
-        obs['local_map'][1,5,4]=255
+        obs['local_map'][1,2,1]=255
         self.assertEqual(enc.features(obs)[0],14)
         self.assertNotEqual(before,enc.encode(obs))
         obs['flying_time'][:]=0
@@ -84,11 +84,11 @@ class QLearningContracts(unittest.TestCase):
         env=CorridorEnv(split='validation',stop_mode='land')
         try:
             obs,_=env.reset(seed=1234,options={'scenario_index':0})
-            self.assertEqual(env.drone.position.tolist(),[36,0])
+            self.assertEqual(env.drone.position.tolist(),[72,0])
             start_bat=env.drone.battery_level
             _,reward,done,truncated,_=env.step(0)
             self.assertEqual(reward,-1.)
-            self.assertAlmostEqual(env.drone.battery_level,start_bat-.2)
+            self.assertAlmostEqual(env.drone.battery_level,start_bat-.1)
             self.assertFalse(done or truncated)
             _,reward,done,truncated,_=env.step(4)
             self.assertEqual(reward,0.)

@@ -1,4 +1,4 @@
-"""Original urban building/visibility environment with density-controlled resets."""
+"""10 m urban building/visibility environment with density-controlled resets."""
 from pathlib import Path
 import math
 import sys
@@ -7,10 +7,10 @@ import numpy as np
 import gymnasium as gym
 
 ROOT=Path(__file__).resolve().parent
-DATASET=ROOT.parent/'datasets/urban_density10_20_20261101'
-sys.path.insert(0,str(DATASET))
+SOURCE=ROOT.parent/'datasets/urban_density10_20_20261101'
+sys.path.insert(0,str(SOURCE))
 import bootstrap
-from highway_env import DatasetWorld,HighwaySearchEnv,UrbanDrone,load_split
+from urban10m import DATASET,DatasetWorld,HighwaySearchEnv,UrbanDrone,load_split
 from drone_grid_env.envs.state import StateSpace
 from drone_grid_env.envs.reward import RewardSpace
 from drone_grid_env.envs.stopping_criteria import StoppingCriteria
@@ -21,8 +21,7 @@ class DensityWorld(DatasetWorld):
     def reset(self,rng=None,scenario_index=None):
         eligible=int(np.count_nonzero(self.fraction))
         low,high=math.ceil(.10*eligible),math.floor(.20*eligible)
-        # DatasetWorld preserves the original scene RNG, noise and held-out
-        # exclusion. Rejection selects seeds without modifying accepted scenes.
+        # The generator samples the rescaled count distribution inside bounds.
         for _ in range(100):
             super().reset(rng=rng,scenario_index=scenario_index)
             n=int(np.count_nonzero(self._object_map))

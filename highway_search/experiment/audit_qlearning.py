@@ -32,14 +32,14 @@ def main():
         path=np.array(r['path_rc'],dtype=int)
         assert allowed[path[:,0],path[:,1]].all()
         assert (np.abs(np.diff(path,axis=0)).sum(axis=1)==1).all()
-        assert np.isclose(r['path_m'],20*(len(path)-1))
+        assert np.isclose(r['path_m'],10*(len(path)-1))
         land_count=r['steps']-(len(path)-1)-r['invalid_moves']
         assert land_count in (0,1)
         if not r['battery_exhausted']:
             assert land_count==1
-        coverage=np.zeros((48,48),bool)
+        coverage=np.zeros_like(road)
         for rr,cc in path:
-            coverage[max(0,rr-5):min(48,rr+6),max(0,cc-5):min(48,cc+6)]=True
+            coverage[max(0,rr-2):rr+3,max(0,cc-2):cc+3]=True
         assert np.isclose(np.count_nonzero(coverage&road)/road.sum(),r['road_coverage'])
     last=QLearningAgent.load(out/'last_qtable.npz')
     selected=QLearningAgent.load(out/'best_qtable.npz')
@@ -55,7 +55,7 @@ def main():
     assert [r['scenario_seed'] for r in rows]==[r['scenario_seed'] for r in dqn_rows]
     qa={'test_episodes_checked':len(rows),'metric_means_and_sample_sd_match':True,
         'all_routes_within_original_corridor':True,'all_moves_cardinal':True,
-        'road_coverage_recomputed_from_fov':True,'same_test_indices_and_seeds_as_dqn':True,
+        'road_coverage_recomputed_from_fov':True,'same_seed_ids_as_historical_dqn':True,
         'q_updates_match_environment_steps':True,'best_selected_only_by_validation_reward':True,
         'selected_training_step':selected.timesteps,'actual_training_steps':last.timesteps,
         'visited_states':int(last.visits.any(axis=1).sum()),'state_space_size':selected.encoder.n_states,

@@ -1,0 +1,12 @@
+{
+  "dataset": "/mnt/d/Transportation Big Data/urban_search/datasets/urban_10m_fov5_density10_20",
+  "cell_m": 10,
+  "fov": 5,
+  "maximum_actions": 750,
+  "planner": "geometry-only boustrophedon with shortest-path connections and visible-only geometric completion",
+  "uses_disease_truth_or_prior": false,
+  "coverage_cache_parity_actions": 2250,
+  "workers": 8,
+  "seeding": "reset(seed=1234+scenario_index)",
+  "path_audit_passed": true
+}

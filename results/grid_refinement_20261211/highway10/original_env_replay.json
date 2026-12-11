@@ -1,0 +1,20 @@
+{
+  "coverage_greedy": {
+    "scenarios": [
+      0,
+      423,
+      999
+    ],
+    "actions": 2244,
+    "all_step_discoveries_paths_rewards_and_coverage_match": true
+  },
+  "receding_horizon": {
+    "scenarios": [
+      0,
+      423,
+      999
+    ],
+    "actions": 2250,
+    "all_step_discoveries_paths_rewards_and_coverage_match": true
+  }
+}

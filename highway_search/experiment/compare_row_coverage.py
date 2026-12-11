@@ -4,26 +4,44 @@ import argparse
 import csv
 import hashlib
 import json
+from math import ceil
+from fractions import Fraction
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import numpy as np
 import torch
-from adapter import ROOT, DATASET, CorridorEnv, geometry, load_split
+import yaml
+from adapter import ROOT, DATASET, geometry, load_split
+from evaluation_env import EvaluationEnv as CorridorEnv
 from row_coverage import RowCoveragePlanner, path_actions
 from run import CustomDQN, isolated_rng, write_json
 
-OUT = ROOT.parent/'results/row_coverage_comparison_20261104'
-FROZEN = ROOT.parent/'results/final_20261031'
+OUT = ROOT.parent/'results/row_coverage_10m'
 METRICS = ('found_fraction', 'steps', 'path_m', 'movement_steps', 'invalid_moves',
            'road_coverage', 'battery_exhausted', 'reward')
+
+
+def action_budget(initial, flying, landing):
+    """Upper bound from the cheapest action, without float rounding at integers."""
+    cost = min(Fraction(str(flying)), Fraction(str(landing)))
+    if cost <= 0:
+        raise ValueError('Action energy costs must be positive')
+    return ceil(Fraction(str(initial)) / cost)
+
+
+def milestones(horizon):
+    return sorted({t for t in (50, 100, 200, 300, 375, 500, 600, 750, horizon) if t <= horizon})
 
 
 def finish_record(env, i, steps, invalid, curve, actions):
     info = env._info()
     curve = np.array(curve, float)
     assert np.all(np.diff(curve) >= -1e-12)
-    assert steps <= 375
-    curve = np.pad(curve, (0, 376-len(curve)), mode='edge')
+    config = env.drone.config
+    horizon = action_budget(config.initial_battery_level, config.battery_usage_flying,
+                            config.battery_usage_landing)
+    assert steps <= horizon
+    curve = np.pad(curve, (0, horizon+1-len(curve)), mode='edge')
     path = env.drone.flight_path.array.astype(int)
     return {'scenario_index': i, 'scenario_seed': int(info['scenario_seed']),
             'reset_seed': 1234+i, 'start_rc': path[0].tolist(),
@@ -57,20 +75,20 @@ def baseline_batch(indices, plans):
             assert done and invalid == 0
             r = finish_record(env, i, len(actions), invalid, curve, actions)
             r['planned_movement_steps'] = len(planned)-1
-            assert r['road_coverage'] == 1.0 and not r['battery_exhausted']
+            assert r['battery_exhausted'] or r['road_coverage'] == 1.0
             rows.append(r)
     finally:
         env.close()
     return rows
 
 
-def baseline(count, plans, output):
+def baseline(count, plans, output, workers=2):
     if count <= 12:
         return baseline_batch(range(count), plans)
     # Independent CPU evaluation only. Fixed per-scene RNG makes scheduling
     # immaterial; neither training nor environment dynamics is changed.
     rows = []
-    with ProcessPoolExecutor(max_workers=6) as pool:
+    with ProcessPoolExecutor(max_workers=workers) as pool:
         tasks = [pool.submit(baseline_batch, range(i,min(i+25,count)), plans)
                  for i in range(0,count,25)]
         for task in as_completed(tasks):
@@ -80,10 +98,10 @@ def baseline(count, plans, output):
     return sorted(rows, key=lambda r:r['scenario_index'])
 
 
-def dqn(count, output):
+def dqn(count, output, model_path):
     torch.set_num_threads(2)
     envs = [CorridorEnv(split='test', stop_mode='land') for _ in range(min(12, count))]
-    model = CustomDQN.load(FROZEN/'selected_model.zip', env=envs[0], device='cuda')
+    model = CustomDQN.load(model_path, env=envs[0], device='cuda')
     rows = []
     try:
         with isolated_rng():
@@ -124,7 +142,7 @@ def summarize(rows):
         a = np.array([r[k] for r in rows], float)
         result['mean_'+k] = float(a.mean())
         result['std_'+k] = float(a.std(ddof=1)) if len(a)>1 else 0.0
-    for t in (50, 100, 200, 300, 375):
+    for t in milestones(len(rows[0]['curve'])-1):
         a = np.array([r['curve'][t] for r in rows])
         result[f'found_at_{t}'] = {'mean': float(a.mean()), 'std': float(a.std(ddof=1)) if len(a)>1 else 0.0}
     for threshold in (80, 90):
@@ -140,61 +158,64 @@ def summarize(rows):
 
 
 def audit(a, b):
-    old = json.loads((FROZEN/'test_episodes.json').read_text())
     _, road, allowed, _ = geometry()
     seeds = load_split('test')['scenario_seed']
-    for x, y, previous in zip(a, b, old):
-        assert x['scenario_index'] == y['scenario_index'] == previous['scenario_index']
-        assert x['scenario_seed'] == y['scenario_seed'] == previous['scenario_seed'] == int(seeds[x['scenario_index']])
-        assert x['start_rc'] == y['start_rc'] == previous['path_rc'][0]
+    assert len(a) == len(b)
+    for x, y in zip(a, b):
+        assert x['scenario_index'] == y['scenario_index']
+        assert x['scenario_seed'] == y['scenario_seed'] == int(seeds[x['scenario_index']])
+        assert x['start_rc'] == y['start_rc']
         assert x['number_of_objects'] == y['number_of_objects']
         assert x['curve'][0] == y['curve'][0]
-        for k in ('found_fraction', 'reward', 'steps', 'path_m', 'invalid_moves', 'road_coverage', 'battery_exhausted'):
-            assert np.isclose(y[k], previous[k], rtol=0, atol=1e-8), (y['scenario_index'], k, y[k], previous[k])
-        for t in (100,200,300):
-            assert y['curve'][t] == previous['found_at_steps'][str(t)]
-        assert y['path_rc'] == previous['path_rc']
         for row in (x, y):
             path = np.array(row['path_rc'])
             assert allowed[path[:,0], path[:,1]].all()
             assert np.all(np.abs(np.diff(path,axis=0)).sum(axis=1) == 1)
-            assert row['path_m'] == (len(path)-1)*20
+            assert row['path_m'] == (len(path)-1)*10
             assert row['movement_steps'] + row['invalid_moves'] + row['actions'].count(4) == row['steps']
-            covered = np.zeros((48,48), bool)
+            covered = np.zeros_like(road)
             for r,c in path:
-                covered[max(0,r-5):min(48,r+6),max(0,c-5):min(48,c+6)] = True
+                covered[max(0,r-2):r+3,max(0,c-2):c+3] = True
             assert np.isclose(covered[road].mean(), row['road_coverage'])
     return {'paired_scenes':len(a), 'same_scenes_starts_initial_detections': True,
-            'all_dqn_terminal_metrics_and_routes_reproduce_frozen_results': True,
-            'all_dqn_100_200_300_step_milestones_reproduce_frozen_results': True,
             'all_paths_legal_and_cardinal': True, 'all_step_distance_coverage_accounting_passed': True}
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--count', type=int, default=1000)
+    parser.add_argument('--workers', type=int, default=2)
     parser.add_argument('--output', type=Path, default=OUT)
+    parser.add_argument('--model', type=Path, required=True, help='Checkpoint trained on the 10 m highway map')
     args = parser.parse_args()
+    if not 1 <= args.count <= 1000 or args.workers < 1:
+        parser.error('count must be 1..1000 and workers must be positive')
     output = args.output
-    output.mkdir(parents=True, exist_ok=True)
+    output.mkdir(parents=True, exist_ok=False)
     started = time.perf_counter()
-    sha = hashlib.sha256((FROZEN/'selected_model.zip').read_bytes()).hexdigest()
-    assert sha == 'b49f9d6a19dd7b2182927b8b8a63ec7766ea8cadbb1af0a284437143f39f0ee4'
+    sha = hashlib.sha256(args.model.read_bytes()).hexdigest()
+    config_file = DATASET / 'configs/author_env_config_land.yaml'
+    config = yaml.safe_load(config_file.read_text())['drone']
+    horizon = action_budget(config['initial_battery_level'], config['battery_usage_flying'],
+                            config['battery_usage_landing'])
     _, road, allowed, portals = geometry()
     planner = RowCoveragePlanner(allowed, road)
     plans = {','.join(map(str,p)): planner.plan(p) for p in portals}
     write_json(output/'coverage_plans.json', plans)
-    write_json(output/'settings.json', {'test_episodes':args.count, 'fov_cells':11, 'grid_m':20,
+    write_json(output/'settings.json', {'test_episodes':args.count, 'fov_cells':5, 'grid_m':10,
         'row_policy':'geometry-only clipped FoV-width boustrophedon with BFS connectors and geometric gap completion',
         'orientation_rule':'minimum complete geometric route length among 8 sweep orders for each start',
         'stop_rule':'row: complete geometric road coverage then LAND; DQN: frozen learned LAND',
-        'maximum_actions':375, 'land_in_action_count':True,
+        'maximum_actions':horizon, 'land_in_action_count':True,
+        'battery':{k:config[k] for k in ('initial_battery_level', 'battery_usage_flying', 'battery_usage_landing')},
+        'env_config_sha256':hashlib.sha256(config_file.read_bytes()).hexdigest(),
+        'dqn_checkpoint':str(args.model),
         'curve_rule':'step0 includes initial detections; after stopping carry final discovery forward',
         'dqn_sha256':sha, 'test_sha256':hashlib.sha256((DATASET/'data/test.npz').read_bytes()).hexdigest(),
         'not_exact_fields2cover_binary':True, 'target_map_used_by_planner':'public road geometry only, no disease or prior'})
-    row = baseline(args.count, plans, output)
+    row = baseline(args.count, plans, output, args.workers)
     write_json(output/'row_episodes.json', row)
-    learned = dqn(args.count, output)
+    learned = dqn(args.count, output, args.model)
     write_json(output/'dqn_episodes.json', learned)
     checked = audit(row, learned)
     write_json(output/'audit.json', checked)
@@ -211,18 +232,18 @@ def main():
     with (output/'paired_metrics.csv').open('w',encoding='utf-8-sig',newline='') as f:
         fields = ['scenario_index','scenario_seed','start_rc','number_of_objects']
         fields += [prefix+key for prefix in ('row_', 'dqn_') for key in METRICS]
-        fields += [prefix+f'found_at_{t}' for prefix in ('row_', 'dqn_') for t in (50,100,200,300)]
+        fields += [prefix+f'found_at_{t}' for prefix in ('row_', 'dqn_') for t in milestones(horizon)]
         w = csv.DictWriter(f,fieldnames=fields); w.writeheader()
         for a,b in zip(row, learned):
             record = {k:a[k] for k in fields[:4]}
             for prefix, r in (('row_',a), ('dqn_',b)):
                 record.update({prefix+k:r[k] for k in METRICS})
-                record.update({prefix+f'found_at_{t}':r['curve'][t] for t in (50,100,200,300)})
+                record.update({prefix+f'found_at_{t}':r['curve'][t] for t in milestones(horizon)})
             w.writerow(record)
     with (output/'discovery_curves.csv').open('w',encoding='utf-8-sig',newline='') as f:
         w = csv.writer(f); w.writerow(['action_step','row_mean','row_sd','dqn_mean','dqn_sd'])
         a = np.array([r['curve'] for r in row]); b = np.array([r['curve'] for r in learned])
-        for t in range(376):
+        for t in range(horizon+1):
             w.writerow([t,a[:,t].mean(),a[:,t].std(ddof=1),b[:,t].mean(),b[:,t].std(ddof=1)])
     write_json(output/'status.json', {'status':'complete', 'episodes':len(row), 'elapsed_seconds':time.perf_counter()-started})
     print(json.dumps(comparison,indent=2),flush=True)

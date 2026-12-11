@@ -1,0 +1,26 @@
+{
+  "row_coverage": {
+    "paired_scenes": 1000,
+    "same_scenes_starts_initial_detections": true,
+    "all_paths_legal_and_cardinal": true,
+    "all_step_distance_coverage_accounting_passed": true
+  },
+  "dqn": {
+    "paired_scenes": 1000,
+    "same_scenes_starts_initial_detections": true,
+    "all_paths_legal_and_cardinal": true,
+    "all_step_distance_coverage_accounting_passed": true
+  },
+  "coverage_greedy": {
+    "paired_scenes": 1000,
+    "same_scenes_starts_initial_detections": true,
+    "all_paths_legal_and_cardinal": true,
+    "all_step_distance_coverage_accounting_passed": true
+  },
+  "receding_horizon": {
+    "paired_scenes": 1000,
+    "same_scenes_starts_initial_detections": true,
+    "all_paths_legal_and_cardinal": true,
+    "all_step_distance_coverage_accounting_passed": true
+  }
+}

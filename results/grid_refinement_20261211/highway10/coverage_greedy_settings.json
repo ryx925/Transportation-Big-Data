@@ -1,0 +1,48 @@
+{
+  "test_episodes": 1000,
+  "fov_cells": 5,
+  "grid_m": 10,
+  "row_policy": "geometry-only clipped FoV-width boustrophedon with BFS connectors and geometric gap completion",
+  "orientation_rule": "minimum complete geometric route length among 8 sweep orders for each start",
+  "stop_rule": "row: complete geometric road coverage then LAND; DQN: frozen learned LAND",
+  "maximum_actions": 750,
+  "land_in_action_count": true,
+  "battery": {
+    "initial_battery_level": 75,
+    "battery_usage_flying": 0.1,
+    "battery_usage_landing": 0.2
+  },
+  "env_config_sha256": "a482363e0eb357374e37292645aad7d95ad2ffddf91f2e7085ad2067918483d2",
+  "dqn_checkpoint": "highway_search/runs/highway10m_energy01_7h_20261210/best_model.zip",
+  "curve_rule": "step0 includes initial detections; after stopping carry final discovery forward",
+  "dqn_sha256": "104ab629b7cf5ed687c832c31c349523c62e96cb6023acbb8ebe13a72dae0d35",
+  "test_sha256": "8f42b32e13d5bbe6a82e595c551d9659a986df1331a97721f1f589bae0f52d0e",
+  "not_exact_fields2cover_binary": true,
+  "target_map_used_by_planner": "public road geometry only, no disease or prior",
+  "prior_greedy": {
+    "floor": 0.01,
+    "miss_decay": 0.2,
+    "score": "sum of residual prior weights within 5x5 endpoint FoV / (shortest path length + 1)",
+    "replan": "on target arrival, observations updated along every path step",
+    "stopping": "same environment exhaustion or no positive reachable gain; no return constraint",
+    "calibration": "heuristic intensity weights; miss decay is not a calibrated Bayesian posterior",
+    "selection": "parameters fixed before testing; no test tuning"
+  },
+  "evaluated_method": "coverage_greedy",
+  "remaining_baselines": {
+    "coverage_greedy": "new road coverage in endpoint 5x5 FoV / (shortest path +1); covered weights become zero; ignores prior and detections",
+    "receding_horizon": {
+      "horizon": 20,
+      "execute_steps": 5,
+      "candidate_bands": [
+        5,
+        20,
+        "beyond20"
+      ],
+      "candidates_per_band": 8,
+      "score": "sum of residual prior weight * (1 - 0.2 ** future_view_count), along each candidate path truncated to 20 actions",
+      "search": "up to 24 deterministic shortest-path candidate prefixes, approximate horizon planner, not exhaustive optimal MPC",
+      "parameters": "fixed before testing, same prior floor and miss decay as prior greedy"
+    }
+  }
+}

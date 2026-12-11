@@ -9,7 +9,7 @@ import hashlib
 
 ROOT = Path(__file__).resolve().parent
 WORKSPACE = ROOT.parents[1]
-NAME = 'paper_land_seed1234_20261030'
+NAME = 'highway_10m_fov5_seed1234'
 OUTPUT = ROOT.parent / 'runs' / NAME
 JOBS = ROOT.parent / 'jobs'
 JOB = JOBS / f'{NAME}.json'

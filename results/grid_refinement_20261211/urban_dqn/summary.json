@@ -1,0 +1,29 @@
+{
+  "split": "test",
+  "episodes": 1000,
+  "deterministic": true,
+  "policy": "author_dqn",
+  "density_fraction_bounds": [
+    0.1,
+    0.2
+  ],
+  "object_count_bounds_inclusive": [
+    230,
+    458
+  ],
+  "milestone_rule": "After termination, final found fraction is carried forward",
+  "mean_found_fraction": 0.06062992713404468,
+  "std_found_fraction": 0.13575877991300256,
+  "mean_reward": 3.3896860764653334,
+  "std_reward": 42.01717483184161,
+  "mean_path_m": 112.8,
+  "std_path_m": 259.3719989394265,
+  "mean_steps": 14.993,
+  "std_steps": 47.611908645262744,
+  "mean_road_coverage": 0.015563017880505887,
+  "std_road_coverage": 0.02624580695534732,
+  "mean_invalid_moves": 2.714,
+  "std_invalid_moves": 36.60762655953431,
+  "mean_battery_exhausted": 0.001,
+  "std_battery_exhausted": 0.0316227766016838
+}

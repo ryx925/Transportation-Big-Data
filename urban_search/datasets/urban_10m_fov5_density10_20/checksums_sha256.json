@@ -1,0 +1,19 @@
+{
+  "SOURCE.json": "597a65a1f57ebf6dab4ce73757fbc85605319ae15e1b6a1b3ab77c24bcc99656",
+  "configs/author_dqn_all_objects.yaml": "b0225f849f22fe7f08279a9cade66fb8ecfa07b2dd252371b113df21fc79bb17",
+  "configs/author_dqn_land.yaml": "64af6294b15abe5565b4ddf035260351c4df266123212ce0af0738b50f3dbf53",
+  "configs/author_env_config_all_objects.yaml": "cc1cc42b6787e75de2cad44189fa11b927da798d5fd7a0189e2849648af7be8a",
+  "configs/author_env_config_land.yaml": "4c29a88ed4095c7ccafdcaf60760902afc2b410bf04b15dafedfb918fd5459ef",
+  "data/building_fraction.npy": "9c2c5c72743137a6d7d4dec34af2c79ae8ef4d9121ab5010a3324e57bbec06e0",
+  "data/building_mask.npy": "86345872b8421d3a15dd522b9db22c008848299ad404223d7056b03852b8d6b7",
+  "data/manifest.json": "6ba382fa7957610ffad7e4e23aac5646ce8867736d945234bfc66fa5deeb92cc",
+  "data/navigable_mask.npy": "a8c00424da78898cca30e2f5409813e14ed9fc38743403dd3ec9bed163486d35",
+  "data/no_fly_mask.npy": "81667d19c8279d5c55b73d54d13c14873c91276c5cf8988cf0aeaa2a6ec359f4",
+  "data/road_fraction.npy": "05d6274b3edf20911a5e655a117662fbca1bf1da75f623b3bc2ef06b61c115c0",
+  "data/road_fraction_raw.npy": "e74b37d15c969c7337df6ada0416bce4f0743bd46e37482b9c14afc7dc663879",
+  "data/test.npz": "7b5d97f7c12341edf849e9c7114014dbc64072cf661a6f5123d573ac4c8612ad",
+  "data/train.npz": "72285ec540ba0ade7280a18919ea5299c232d8e159b16b028cb1fd6836846a2c",
+  "data/validation.npz": "3dcf82cdc57f6bf0ceb04f106402f18e0db1784a31c55077848ab98a52ed2257",
+  "data/visibility_lookup.npy": "0b0e19bec055201a59a6be58fab22ce4c3c3b19a2064771960945a1e07f4f3b0",
+  "geography/metadata.json": "17f4fdb9fe09b129b69b91ab9498a3ff5373eebb87c82a3b36f91d19dcf52e23"
+}

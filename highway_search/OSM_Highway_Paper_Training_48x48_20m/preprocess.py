@@ -30,35 +30,35 @@ def generate_object_map(road_fraction,rng):
     probs=np.maximum(np.exp(logp-logp.max()),1e-14)
     probs/=probs.sum()
     selected=candidates[rng.choice(len(candidates),size=n,replace=False,p=probs)]
-    result=np.zeros((48,48),dtype=np.bool_)
+    result=np.zeros(road_fraction.shape,dtype=np.bool_)
     result[tuple(selected.T)]=True
     return result,{'n_objects':n,'n_patches':k,'centers_rc':centers.tolist(),'covariance_indices':cov_ids.tolist()}
 
 def build_prior(objects,seed):
     """Exact author's uncertainty -> uint8 255 -> 4x4 block mean -> nearest repeat."""
     w=SimWorld.__new__(SimWorld)
-    w.size=(48,48)
+    w.size=objects.shape
     w.rng=np.random.default_rng(seed)
     w.config=SimWorldConfig(prior_knowledge=PriorKnowledge(None,(12,12),Uncertainty(.5,.001,.20)))
     w._object_map=np.asarray(objects,dtype=np.bool_)
     w._prior_knowledge_map=None
     prior=w.prior_knowledge.copy()
-    return prior,prior[::4,::4].copy()
+    return prior,prior[::objects.shape[0]//12,::objects.shape[1]//12].copy()
 
 def generate_episode(fraction,seed):
     objects,detail=generate_object_map(fraction,np.random.default_rng(seed))
     prior,coarse=build_prior(objects,int(seed)+2**40)
     return objects,prior,coarse,detail
 
-def main():
+def main(root=ROOT, cell_m=20):
     parser=argparse.ArgumentParser()
     parser.add_argument('--train',type=int,default=10000)
     parser.add_argument('--validation',type=int,default=120)
     parser.add_argument('--test',type=int,default=1000)
     args=parser.parse_args()
-    fraction=np.load(ROOT/'data/road_fraction.npy')
-    manifest={'grid_shape':[48,48],'cell_size_m':20,'area_side_m':960,
-        'binary_target_semantics':'one affected 20m road-intersecting region per occupied cell; not individual crack count',
+    fraction=np.load(root/'data/road_fraction.npy')
+    manifest={'grid_shape':list(fraction.shape),'cell_size_m':cell_m,'area_side_m':960,
+        'binary_target_semantics':'one affected road-intersecting region per occupied cell; not individual crack count',
         'split_type':'independent synthetic episode seeds on the SAME geography; no geographical holdout',
         'train_default':'online generation from train seed family; files are reproducible finite scenarios',
         'scenario_seed_families':'(family << 32) + index; families train=1, validation=2, test=3',
@@ -66,8 +66,8 @@ def main():
     seen=set()
     for split in FAMILIES:
         count=getattr(args,split)
-        objects=np.empty((count,48,48),dtype=np.bool_)
-        priors=np.empty((count,48,48),dtype=np.uint8)
+        objects=np.empty((count,*fraction.shape),dtype=np.bool_)
+        priors=np.empty((count,*fraction.shape),dtype=np.uint8)
         coarse=np.empty((count,12,12),dtype=np.uint8)
         seeds=np.empty(count,dtype=np.uint64)
         n_objects=np.empty(count,dtype=np.uint16)
@@ -87,17 +87,17 @@ def main():
             seen.add(digest)
             n_objects[i]=detail['n_objects'];n_patches[i]=detail['n_patches']
             if i<3: info.append({'seed':int(seed),'object_map_sha256':digest,**detail})
-        np.savez_compressed(ROOT/f'data/{split}.npz',object_maps=objects,prior_maps=priors,
+        np.savez_compressed(root/f'data/{split}.npz',object_maps=objects,prior_maps=priors,
             prior_coarse=coarse,scenario_seed=seeds,n_objects=n_objects,n_patches=n_patches)
         manifest['splits'][split]={'episodes':count,'seed_min':int(seeds[0]),'seed_max':int(seeds[-1]),
             'object_count_min':int(n_objects.min()),'object_count_max':int(n_objects.max()),
             'object_count_mean':float(n_objects.mean()),'duplicate_layouts_resampled':duplicates,'examples':info}
         print(f'{split}: {count} episodes; binary objects mean={n_objects.mean():.2f}',flush=True)
     manifest['all_object_layouts_unique']=True
-    (ROOT/'data/manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
+    (root/'data/manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
     # Direct author's from_file format: row/column, space-delimited, unique coordinates.
-    with np.load(ROOT/'data/train.npz') as z:
-        np.savetxt(ROOT/'data/example_objects_rc.txt',np.argwhere(z['object_maps'][0]),fmt='%d')
+    with np.load(root/'data/train.npz') as z:
+        np.savetxt(root/'data/example_objects_rc.txt',np.argwhere(z['object_maps'][0]),fmt='%d')
     print('Data generation complete.',flush=True)
 
 if __name__=='__main__': main()

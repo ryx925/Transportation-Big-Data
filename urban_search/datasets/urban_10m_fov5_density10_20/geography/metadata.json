@@ -1,0 +1,54 @@
+{
+  "region": "Rotterdam Centrum: Coolsingel / Westblaak",
+  "center_lonlat": [
+    4.477,
+    51.919
+  ],
+  "crs": "EPSG:28992",
+  "bounds_m": [
+    91902.79323303647,
+    436635.8807049813,
+    92862.79323303647,
+    437595.8807049813
+  ],
+  "grid_shape": [
+    96,
+    96
+  ],
+  "cell_m": 10,
+  "roads": 299,
+  "road_length_km": 19.149633489067565,
+  "building_features": 1029,
+  "building_area_fraction": 0.4223645093928713,
+  "building_cells": 3862,
+  "navigable_cells": 4845,
+  "excluded_free_island_cells": 509,
+  "raw_road_cells": 2940,
+  "eligible_target_cells": 2293,
+  "starts_rc": [
+    [
+      4,
+      6
+    ],
+    [
+      90,
+      90
+    ]
+  ],
+  "osm_timestamp": {
+    "timestamp_osm_base": "2026-10-31T16:57:06Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "relation_errors": [],
+  "width_sources": {
+    "class_default_assumed": 187,
+    "lanes": 106,
+    "width": 6
+  },
+  "obstruction_model": "2D opaque raster footprint cells >=50%; no height or flight-altitude calibration",
+  "attribution": "\u00a9 OpenStreetMap contributors; ODbL 1.0; https://www.openstreetmap.org/copyright",
+  "fov_cells": 5,
+  "buffer_rule": "No highway road dilation; largest four-connected non-building region retained",
+  "building_threshold": 0.5,
+  "building_safety_buffer_m": 0
+}

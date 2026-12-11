@@ -7,6 +7,7 @@ import json
 import random
 import time
 import traceback
+import shutil
 import numpy as np
 import torch
 import yaml
@@ -55,7 +56,7 @@ def evaluate(model, split, mode, count=None, deterministic=True):
                 active = []
                 for j, i in enumerate(range(offset, min(offset + len(envs), count))):
                     obs, _ = envs[j].reset(seed=1234 + i, options={'scenario_index': i})
-                    active.append([j, i, obs, 0, {100: None, 200: None, 300: None}, 0])
+                    active.append([j, i, obs, 0, {t: None for t in (100, 200, 300, 375, 500, 600, 750)}, 0])
                 while active:
                     batch = {k: np.stack([row[2][k] for row in active]) for k in active[0][2]}
                     if model is None:
@@ -107,6 +108,7 @@ class Tracking(BaseCallback):
         self.last_status = self.last_eval = self.last_save = 0
         self.best = -float('inf')
         self.start = time.perf_counter()
+        self.deadline = float('inf')
 
     def _on_step(self):
         if self.num_timesteps - self.last_status >= 1000:
@@ -138,24 +140,38 @@ class Tracking(BaseCallback):
                 self.model.save(self.output / 'best_model')
                 write_json(self.output / 'best_validation.json', result)
             print('Validation ' + json.dumps(result), flush=True)
-        return True
+        return time.monotonic() < self.deadline or self.best == -float('inf')
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--smoke', action='store_true')
     p.add_argument('--steps', type=int)
+    p.add_argument('--resume-from', type=Path, help='Completed run directory; --steps counts additional transitions')
+    p.add_argument('--train-hours', type=float)
+    p.add_argument('--single-process', action='store_true')
     p.add_argument('--stop-mode', choices=['land', 'all_objects'], default='land')
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--device', default='cuda')
     args = p.parse_args()
+    source = args.resume_from.resolve() if args.resume_from else None
+    if source:
+        previous = json.loads((source / 'settings.json').read_text())
+        if not (source / 'run_report.json').is_file() or not (source / 'last_model.zip').is_file():
+            p.error('Final training checkpoint is not ready')
+        if (previous['stop_mode'], previous['mode']) != (args.stop_mode, 'smoke' if args.smoke else 'paper_parameters'):
+            p.error('Match the original stop mode and training mode')
+    deadline = time.monotonic() + args.train_hours * 3600 if args.train_hours else float('inf')
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
+    env_config = yaml.safe_load((DATASET / f'configs/author_env_config_{args.stop_mode}.yaml').read_text())
+    for name in (f'author_env_config_{args.stop_mode}.yaml', f'author_dqn_{args.stop_mode}.yaml'):
+        shutil.copy2(DATASET / 'configs' / name, output / name)
     torch.set_num_threads(2)
     params = yaml.safe_load((DATASET / f'configs/author_dqn_{args.stop_mode}.yaml').read_text())['DroneGridEnv-v0']
     n = 1 if args.smoke else params['n_envs']
     factories = [partial(make_env, args.stop_mode, i, output) for i in range(n)]
-    env = DummyVecEnv(factories) if n == 1 else SubprocVecEnv(factories, start_method='spawn')
+    env = DummyVecEnv(factories) if n == 1 or args.single_process else SubprocVecEnv(factories, start_method='spawn')
     kwargs = dict(params['policy_kwargs'])
     kwargs['features_extractor_kwargs'] = {'verbose': False, **kwargs['features_extractor_kwargs']}
     settings = {k: params[k] for k in ['learning_rate', 'buffer_size', 'learning_starts', 'batch_size',
@@ -165,16 +181,39 @@ def main():
     steps = args.steps or (512 if args.smoke else params['n_timesteps'])
     write_json(output / 'settings.json', {'mode': 'smoke' if args.smoke else 'paper_parameters',
         'stop_mode': args.stop_mode, 'steps': steps, 'n_envs': n, 'seed': 1234, 'device': args.device,
-        'settings': settings, 'policy_kwargs': kwargs,
+        'settings': settings, 'policy_kwargs': kwargs, 'train_hours': args.train_hours, 'single_process': args.single_process,
+        'environment_config': env_config, 'grid_m': 10,
         'torch': torch.__version__, 'stable_baselines3': __import__('stable_baselines3').__version__})
-    model = CustomDQN(LocalGlobalSoftmaxScalingPolicy, env, **settings,
+    if source:
+        model = CustomDQN.load(source / 'last_model.zip', env=env, device=args.device)
+        replay = source / 'last_replay.pkl'
+        if replay.is_file():
+            model.load_replay_buffer(replay)
+        else:
+            model.learning_starts = model.num_timesteps + settings['learning_starts']
+        for name in ('best_model.zip', 'best_validation.json'):
+            if (source / name).is_file():
+                shutil.copy2(source / name, output / name)
+        write_json(output / 'resume.json', {'source': str(source), 'restored_steps': model.num_timesteps,
+            'restored_updates': model._n_updates, 'replay_restored': replay.is_file(),
+            'warmup_until': model.learning_starts})
+    else:
+        model = CustomDQN(LocalGlobalSoftmaxScalingPolicy, env, **settings,
         exploration_initial_eps=0., exploration_final_eps=0., exploration_fraction=1.,
         policy_kwargs=kwargs, seed=1234, device=args.device, verbose=0)
     before = [t.detach().cpu().clone() for t in model.q_net.parameters()]
     start = time.perf_counter()
     try:
-        model.learn(total_timesteps=steps, callback=None if args.smoke else Tracking(output, args.stop_mode))
+        tracker = Tracking(output, args.stop_mode)
+        if source:
+            tracker.last_status = tracker.last_eval = tracker.last_save = model.num_timesteps
+            if (output / 'best_validation.json').is_file():
+                tracker.best = json.loads((output / 'best_validation.json').read_text())['mean_reward']
+        tracker.deadline = deadline
+        model.learn(total_timesteps=steps, reset_num_timesteps=source is None, callback=None if args.smoke else tracker)
         model.save(output / 'last_model')
+        model.save_replay_buffer(output / 'last_replay.tmp')
+        (output / 'last_replay.tmp').replace(output / 'last_replay.pkl')
         loss = float(model.logger.name_to_value.get('train/loss', float('nan')))
         result = {'status': 'training_complete', 'smoke': args.smoke, 'timesteps': model.num_timesteps,
             'gradient_updates': model._n_updates, 'loss': loss if np.isfinite(loss) else None,
@@ -195,6 +234,7 @@ def main():
             assert result['parameters_changed'] and result['gradient_updates'] > 0 and np.isfinite(loss)
         else:
             # Only select using validation; untouched test data is used once at end.
+            write_json(output / 'status.json', {**result, 'status': 'testing', 'test_episodes': 1000})
             selected = CustomDQN.load(output / 'best_model', env=probe, device=args.device)
             summary, records = evaluate(selected, 'test', args.stop_mode, deterministic=True)
             write_json(output / 'test_summary.json', summary)

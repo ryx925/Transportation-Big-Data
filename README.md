@@ -1,4 +1,17 @@
-# 二维多无人机覆盖：论文方法复现
+# 交通大数据：无人机道路病害搜索与覆盖实验
+
+## 当前道路病害搜索实验（2026-12-11）
+
+高速与城市均已加入10米网格、5×5格视野、按米修正的电量设置，以及冻结DQN与逐行覆盖对照。
+
+- [细化网格设计、网络与超参数](docs/grid_refinement/DESIGN.md)
+- [训练状态与测试结果](docs/grid_refinement/RESULTS.md)：训练与测试分别记录，包含城市10米逐行覆盖1000场景补测。
+- [可核对的结果、逐步曲线与图表](results/grid_refinement_20261211/README.md)
+- 场景入口：[高速](highway_search/experiment/README.md)、[城市](urban_search/experiment/README.md)
+
+当前病害搜索使用普通DQN；下面保留的多无人机Dueling DQN复现是另一项历史实验。
+
+## 二维多无人机覆盖：历史论文方法复现
 
 依据 Ni et al., *An Improved Multi-UAV Area Coverage Path Planning Approach Based on Deep Q-Networks*, Applied Sciences 2025, 15, 11211，DOI: 10.3390/app152011211。原文为根目录的 `applsci-15-11211.pdf`。
 

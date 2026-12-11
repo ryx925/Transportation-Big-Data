@@ -1,4 +1,12 @@
-# 高速公路病害搜索：作者代码适配实验
+# 高速公路病害搜索
+
+当前训练入口为本目录的 run.py。高速地图为 960 × 960 米、96 × 96 格，每格 10 米。相机窗口为 5 × 5 格（50 × 50 米）。道路格按八邻域向外扩展 5 圈，轴向扩展 50 米，按地图边界裁切。每次移动一格为 10 米。局部卷积核改为 3 × 3。新数据在 highway_10m/data，重建命令为 python highway_search/experiment/highway_10m/prepare.py（需要 Shapely 2）。使用新输出目录从头训练。
+
+当前高速电量设置（2026-12-10 更新）：初始电量 75；每次移动 10 米消耗 0.1，无效移动也消耗 0.1；降落是独立动作，仍消耗 0.2。移动耗电按 0.01 单位/米保持不变，纯移动最多 750 步、名义续航 7,500 米（不含降落与无效移动）。`land` 和 `all_objects` 两种配置均已同步。对比脚本从配置计算步数上限，绘图从结果读取上限。
+
+此前 10 米训练与测试仍使用每步 0.2 的旧预算，其名义续航为 3,750 米；历史模型和结果保留原记录。新设置只在重新创建环境时生效，不会修改旧模型或历史结果。本次仅校正电量，奖励和折扣因子尚未按物理距离重新标定。
+
+## 历史 20 米实验参数与结果
 
 本工程复用 van Essen 等（2025），*UAV-based path planning for efficient localization of non-uniformly distributed weeds using prior knowledge: A reinforcement-learning approach*，DOI 10.1016/j.compag.2025.110651 的源代码。
 
@@ -64,3 +72,9 @@ wsl -d Ubuntu-24.04 -- /home/gollie/.venvs/qwen3-trip-chain/bin/python -u highwa
 ```
 
 启动器拒绝重复任务及覆盖已有输出。正式训练过程中不会用smoke的缩减参数替代论文配置。当前阶段的梯度验证和早期训练表现不构成收敛结论，也没有实现或比较论文Fields2Cover基线。
+
+## 细化网格正式结果索引（2026-12-11）
+
+[设计、病害与先验、网络及超参数](../../docs/grid_refinement/DESIGN.md)；[训练状态与独立测试](../../docs/grid_refinement/RESULTS.md)。
+
+城市10米逐行覆盖已补齐1000个场景：发现率23.43%，平均750步；对应冻结DQN为6.06%、14.99步。原文试跑说明仅描述迁移时检查，正式结果以此索引为准。

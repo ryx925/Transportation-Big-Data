@@ -17,14 +17,14 @@ from preprocess import generate_episode,FAMILIES
 ROOT=Path(__file__).resolve().parent
 
 @lru_cache(maxsize=3)
-def load_split(split):
-    with np.load(ROOT/f'data/{split}.npz',allow_pickle=False) as z:
+def load_split(split, root=ROOT):
+    with np.load(root/f'data/{split}.npz',allow_pickle=False) as z:
         return {name:z[name] for name in z.files}
 
 @lru_cache(maxsize=1)
-def heldout_layout_hashes():
+def heldout_layout_hashes(root=ROOT):
     return {hashlib.sha256(m.tobytes()).digest() for split in ['validation','test']
-            for m in load_split(split)['object_maps']}
+            for m in load_split(split,root)['object_maps']}
 
 class DatasetWorld(SimWorld):
     def __init__(self,config_file,split,online=False,rng=None):
@@ -32,7 +32,8 @@ class DatasetWorld(SimWorld):
         self.__dict__.update(reference.__dict__)
         self.split=split
         self.online=online
-        self.fraction=np.load(ROOT/'data/road_fraction.npy')
+        self.dataset_root=Path(config_file).parent.parent
+        self.fraction=np.load(self.dataset_root/'data/road_fraction.npy')
         self.rng=rng if rng is not None else np.random.default_rng()
         self.reset(self.rng)
 
@@ -43,11 +44,11 @@ class DatasetWorld(SimWorld):
             for _ in range(100):
                 seed=(FAMILIES['train']<<32)+int(self.rng.integers(0,2**32))
                 objects,prior,_,_=generate_episode(self.fraction,seed)
-                if hashlib.sha256(objects.tobytes()).digest() not in heldout_layout_hashes(): break
+                if hashlib.sha256(objects.tobytes()).digest() not in heldout_layout_hashes(self.dataset_root): break
             else: raise RuntimeError('Could not sample an independent training layout')
             self.scenario_index=-1
         else:
-            z=load_split(self.split)
+            z=load_split(self.split,self.dataset_root)
             self.scenario_index=int(self.rng.integers(len(z['scenario_seed']))) if scenario_index is None else int(scenario_index)
             if not 0<=self.scenario_index<len(z['scenario_seed']): raise IndexError(self.scenario_index)
             seed=int(z['scenario_seed'][self.scenario_index])
@@ -95,9 +96,9 @@ class HighwaySearchEnv(gym.Env):
     def _info(self):
         found=count_gt_classified_objects(self.world,self.drone)
         return {'rew':self._total_reward,'bat':self.drone.battery_level,'cw':found,
-            'cwp':found/self.world.number_of_objects,'cov':np.count_nonzero(self.drone.coverage_map)/2304,
+            'cwp':found/self.world.number_of_objects,'cov':np.count_nonzero(self.drone.coverage_map)/self.drone.coverage_map.size,
             'stp':self._steps,'pl':self.drone.flight_path.total_distance,
-            'path_m':self.drone.flight_path.total_distance*20,
+            'path_m':self.drone.flight_path.total_distance*(960/self.world.size[1]),
             'scenario_seed':self.world.scenario_seed,'action_values':self.action_values}
 
     def set_action_values(self,values): self.action_values=np.asarray(values).ravel()

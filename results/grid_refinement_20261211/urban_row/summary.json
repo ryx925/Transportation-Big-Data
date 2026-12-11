@@ -1,0 +1,10 @@
+{
+  "row_coverage": {
+    "episodes": 1000,
+    "mean_found_fraction": 0.23433408532350775,
+    "mean_steps": 750.0,
+    "mean_path_m": 7500.0,
+    "mean_road_coverage": 0.27785085041430435,
+    "mean_battery_exhausted": 1.0
+  }
+}

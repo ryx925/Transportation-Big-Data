@@ -19,7 +19,7 @@ import numpy as np
 import torch
 import yaml
 
-from adapter import CorridorEnv, DATASET, ROOT
+from adapter import CorridorEnv, DATASET, SOURCE, ROOT
 from run import evaluate, write_json
 
 
@@ -30,17 +30,16 @@ class ObservationEncoder:
     The residual-prior heuristic is a feature, not a reward or forced action.
     """
 
-    version = 'highway_observation_aggregation_v1'
+    version = 'highway_10m_observation_aggregation_v2'
     names = ('free_neighbor_mask', 'residual_prior_sector', 'prior_distance_bin',
              'remaining_prior_fraction_bin', 'local_found_density_bin', 'battery_bin')
     radices = (16, 9, 4, 5, 4, 6)
     n_states = int(np.prod(radices))  # 69,120 rows; five actions in each row.
 
     def __init__(self):
-        # A 3x3 pooled cell has center 3*j+1 in the 95x95 centered map.
-        # The drone is at (47,47), so its offset from that center is explicit.
+        # Six-cell pooling on the 191-cell centered map.
         rr, cc = np.indices((32, 32))
-        dy, dx = 3*rr+1-47, 3*cc+1-47
+        dy, dx = 6*rr+2.5-95, 6*cc+2.5-95
         self.distance = np.hypot(dy, dx).ravel()
         self.sectors = (np.floor((np.arctan2(-dy, dx) % (2*np.pi)) /
                                 (np.pi/4) + .5).astype(int) % 8).ravel()
@@ -49,10 +48,10 @@ class ObservationEncoder:
     def features(self, obs):
         local = np.asarray(obs['local_map'])
         global_map = np.asarray(obs['global_map'])
-        if local.shape != (3,11,11) or global_map.shape != (3,32,32):
+        if local.shape != (3,5,5) or global_map.shape != (3,32,32):
             raise ValueError('Expected production local/global observation shapes')
         mask = sum((int(local[1,r,c] == 0) << a)
-                   for a,(r,c) in enumerate(((5,4),(5,6),(4,5),(6,5))))
+                   for a,(r,c) in enumerate(((2,1),(2,3),(1,2),(3,2))))
         prior = global_map[0].astype(np.float32).ravel()
         found = global_map[2].astype(np.float32).ravel()
         residual = np.maximum(prior-found, 0.)
@@ -163,6 +162,8 @@ def sparse_probe(agent, output):
         return
     from sparse_probe import FixedSceneEnv
     with np.load(scene) as z:
+        if z['object_map'].shape != (96,96):
+            return
         env = FixedSceneEnv(z['object_map'], z['prior_map'], int(z['scenario_seed']))
     try:
         obs, initial = env.reset(seed=1234)
@@ -194,7 +195,7 @@ def write_comparison(output, q_summary, actual_steps):
         return
     dqn = json.loads(source.read_text())
     result = {'qlearning':q_summary,'dqn':dqn,
-              'same_environment_and_fixed_test_scenarios':q_summary['episodes'] == 1000,
+              'same_environment_and_fixed_test_scenarios':False,
               'same_training_budget':actual_steps == 4362984,
               'qlearning_training_steps':actual_steps,'dqn_training_steps':4362984,
               'difference_in_qlearning':'Lossy discrete aggregation of the public observations; table-based one-step TD, epsilon-greedy exploration.',
@@ -245,7 +246,7 @@ def main():
     source.mkdir()
     hashes = {}
     for src in (Path(__file__),ROOT/'adapter.py',DATASET/'configs/author_env_config_land.yaml',
-                DATASET/'preprocess.py'):
+                SOURCE/'preprocess.py'):
         shutil.copy2(src,source/src.name)
         hashes[src.name] = hashlib.sha256(src.read_bytes()).hexdigest()
     write_json(output/'source_manifest.json',hashes)

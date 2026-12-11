@@ -1,0 +1,284 @@
+{
+  "grid_shape": [
+    96,
+    96
+  ],
+  "cell_size_m": 10,
+  "area_side_m": 960,
+  "binary_target_semantics": "one affected road-intersecting region per occupied cell; not individual crack count",
+  "split_type": "independent synthetic episode seeds on the SAME geography; no geographical holdout",
+  "train_default": "online generation from train seed family; files are reproducible finite scenarios",
+  "scenario_seed_families": "(family << 32) + index; families train=1, validation=2, test=3",
+  "prior_seed_rule": "scenario_seed + 2**40",
+  "splits": {
+    "train": {
+      "episodes": 10000,
+      "seed_min": 4294967296,
+      "seed_max": 4294977296,
+      "object_count_min": 1,
+      "object_count_max": 210,
+      "object_count_mean": 99.8585,
+      "duplicate_layouts_resampled": 1,
+      "examples": [
+        {
+          "seed": 4294967296,
+          "object_map_sha256": "13c3e88b313ece93f61f200d2407582a340c330bc7a541a574b81eaa7e31072c",
+          "n_objects": 103,
+          "n_patches": 1,
+          "centers_rc": [
+            [
+              55,
+              28
+            ]
+          ],
+          "covariance_indices": [
+            0
+          ]
+        },
+        {
+          "seed": 4294967297,
+          "object_map_sha256": "45f6215a065991e965c4f527bd2707105e124ea2d8eaa68cc489af09c44622aa",
+          "n_objects": 116,
+          "n_patches": 5,
+          "centers_rc": [
+            [
+              33,
+              65
+            ],
+            [
+              14,
+              95
+            ],
+            [
+              55,
+              30
+            ],
+            [
+              2,
+              17
+            ],
+            [
+              9,
+              22
+            ]
+          ],
+          "covariance_indices": [
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 4294967298,
+          "object_map_sha256": "383be3ee656ba82cc6f080158c752c595a7840f1eeccb9601496d49c4ed2f4fa",
+          "n_objects": 106,
+          "n_patches": 1,
+          "centers_rc": [
+            [
+              17,
+              84
+            ]
+          ],
+          "covariance_indices": [
+            0
+          ]
+        }
+      ]
+    },
+    "validation": {
+      "episodes": 120,
+      "seed_min": 8589934592,
+      "seed_max": 8589934711,
+      "object_count_min": 12,
+      "object_count_max": 161,
+      "object_count_mean": 96.73333333333333,
+      "duplicate_layouts_resampled": 0,
+      "examples": [
+        {
+          "seed": 8589934592,
+          "object_map_sha256": "9979e8dbb12599e23bc238afeca3ad93822446de76eeb6ee7e6a8f26df4e4d20",
+          "n_objects": 82,
+          "n_patches": 2,
+          "centers_rc": [
+            [
+              38,
+              52
+            ],
+            [
+              14,
+              31
+            ]
+          ],
+          "covariance_indices": [
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 8589934593,
+          "object_map_sha256": "039f89f39c3ff4d10352557b8a0a34a50068c677cb2c9deb05953ca652d46342",
+          "n_objects": 64,
+          "n_patches": 5,
+          "centers_rc": [
+            [
+              28,
+              76
+            ],
+            [
+              21,
+              37
+            ],
+            [
+              57,
+              24
+            ],
+            [
+              6,
+              19
+            ],
+            [
+              11,
+              22
+            ]
+          ],
+          "covariance_indices": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 8589934594,
+          "object_map_sha256": "2462245d631a73370531124625cdfa269ce216c4ba7fc48690b19cdd34014677",
+          "n_objects": 114,
+          "n_patches": 5,
+          "centers_rc": [
+            [
+              26,
+              77
+            ],
+            [
+              39,
+              54
+            ],
+            [
+              44,
+              45
+            ],
+            [
+              37,
+              57
+            ],
+            [
+              21,
+              30
+            ]
+          ],
+          "covariance_indices": [
+            1,
+            1,
+            1,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    "test": {
+      "episodes": 1000,
+      "seed_min": 12884901888,
+      "seed_max": 12884902887,
+      "object_count_min": 8,
+      "object_count_max": 216,
+      "object_count_mean": 101.13,
+      "duplicate_layouts_resampled": 0,
+      "examples": [
+        {
+          "seed": 12884901888,
+          "object_map_sha256": "7a4ba2956c56df2efde8d237bef65db2e1a12846ee63b736150e1d937ec2709b",
+          "n_objects": 92,
+          "n_patches": 4,
+          "centers_rc": [
+            [
+              23,
+              80
+            ],
+            [
+              23,
+              77
+            ],
+            [
+              22,
+              79
+            ],
+            [
+              44,
+              48
+            ]
+          ],
+          "covariance_indices": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 12884901889,
+          "object_map_sha256": "83c5a1b8a6aba21d644fbb8e9e64c9a3d14dead0f370794fe944796d8bea0048",
+          "n_objects": 97,
+          "n_patches": 3,
+          "centers_rc": [
+            [
+              30,
+              72
+            ],
+            [
+              63,
+              15
+            ],
+            [
+              58,
+              24
+            ]
+          ],
+          "covariance_indices": [
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 12884901890,
+          "object_map_sha256": "78b6e0ad7f2845a61fd31080d056986fb0190e86864286262ff03339299a9123",
+          "n_objects": 137,
+          "n_patches": 3,
+          "centers_rc": [
+            [
+              35,
+              44
+            ],
+            [
+              15,
+              89
+            ],
+            [
+              8,
+              20
+            ]
+          ],
+          "covariance_indices": [
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "all_object_layouts_unique": true
+}

@@ -11,10 +11,11 @@ import gymnasium as gym
 from scipy.ndimage import binary_dilation, label
 
 ROOT = Path(__file__).resolve().parent
-DATASET = ROOT.parent / 'OSM_Highway_Paper_Training_48x48_20m'
-sys.path.insert(0, str(DATASET))
+SOURCE = ROOT.parent / 'OSM_Highway_Paper_Training_48x48_20m'
+DATASET = ROOT / 'highway_10m'
+sys.path.insert(0, str(SOURCE))
 import bootstrap
-from highway_env import DatasetWorld, HighwaySearchEnv, load_split
+from highway_env import DatasetWorld, HighwaySearchEnv, load_split as load_dataset_split
 from drone_grid_env.envs.drone import Drone
 from drone_grid_env.envs.state import StateSpace
 from drone_grid_env.envs.reward import RewardSpace
@@ -23,13 +24,15 @@ from drone_grid_env.envs.action import ActionSpace
 from drone_grid_env.envs.utils import Zone
 
 
+def load_split(split):
+    return load_dataset_split(split, DATASET)
+
+
 @lru_cache(maxsize=1)
 def geometry():
     fraction = np.load(DATASET / 'data/road_fraction.npy')
     road = fraction > 0
-    # One ring of eight adjacent grid cells; cardinal expansion is 20 m.
-    # Diagonal cell-center expansion is sqrt(2)*20 m, not a Euclidean buffer.
-    allowed = binary_dilation(road, structure=np.ones((3, 3), bool), iterations=1)
+    allowed = binary_dilation(road, structure=np.ones((3, 3), bool), iterations=5)
     boundary = np.zeros_like(road)
     boundary[[0, -1], :] = True
     boundary[:, [0, -1]] = True

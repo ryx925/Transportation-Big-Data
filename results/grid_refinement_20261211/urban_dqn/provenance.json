@@ -1,0 +1,8 @@
+{
+  "reference": "urban_search/results/urban10m_stopped_test_20261211/test_episodes.json",
+  "model_sha256": "c7ae81c8a5f4f5126e443780ec7c099d2b26461efa55f07e136b4aa6760e31a2",
+  "selected_step": 850680,
+  "training_updates_unchanged": true,
+  "reference_all_1000_matched": true,
+  "elapsed_seconds": 65.0674614906311
+}

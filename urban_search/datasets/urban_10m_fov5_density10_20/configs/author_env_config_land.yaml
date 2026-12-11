@@ -1,0 +1,78 @@
+action_space:
+  allow_diagonals: false
+  land_action: true
+drone:
+  battery_usage_flying: 0.1
+  battery_usage_landing: 0.2
+  confidence_threshold: 0.5
+  fov:
+    height: 5
+    width: 5
+  initial_battery_level: 75
+  start_mode: in_start_zone
+rewards:
+  coverage: 0.0
+  discovered_objects_tp: 1.0
+  discovered_objects_fp: 0.0
+  empty_battery: -150.0
+  fly_action: -0.5
+  hit_no_fly_zone: -1.0
+  undiscovered_objects: 0.0
+  normalize_objects: true
+state_space:
+  global_map_reduce: 6
+  add_start_landing_zone: false
+world:
+  type: SimWorld
+  from_file: null
+  n_objects:
+    dist_kwargs:
+      loc: 335.72474377745243
+      scale: 100.71742313323573
+    dist_type: normal
+  n_patches:
+    dist_kwargs:
+      loc: 3
+      scale: 2
+    dist_type: normal
+  objects_in_patch_position:
+    dist_kwargs:
+      cov:
+      - - - 20
+          - 32
+        - - 32
+          - 60
+      - - - 60
+          - 0
+        - - 0
+          - 20
+    dist_type: multivariate_normal
+  prior_knowledge:
+    from_file: null
+    size:
+      height: 12
+      width: 12
+    uncertainty:
+      position: 1.0
+      false_positives: 0.00025
+      false_negatives: 0.2
+  observation_uncertainty:
+    position: 0.4
+    false_positives: 2.5e-05
+    false_negatives: 0.05
+  size:
+    height: 96
+    width: 96
+  start_landing_zones:
+  - h: 1
+    w: 1
+    x: 4
+    y: 6
+  - h: 1
+    w: 1
+    x: 90
+    y: 90
+stopping_criteria:
+  method: land
+  value: 1.0
+  only_land_in_zone: false

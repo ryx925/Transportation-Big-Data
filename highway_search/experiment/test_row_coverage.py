@@ -24,7 +24,7 @@ class CoverageTests(unittest.TestCase):
 
     def test_open_square_uses_fov_not_dense_one_cell_rows(self):
         mask = np.ones((48, 48), bool)
-        p = RowCoveragePlanner(mask, mask)
+        p = RowCoveragePlanner(mask, mask, fov=11)
         plan = self.check_route(p, (0, 0))
         self.assertLess(plan['movement_steps'], 350)
         self.assertEqual(sorted(plan['swath_centers']), [5, 16, 27, 38, 42])

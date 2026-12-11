@@ -1,0 +1,39 @@
+{
+  "run": "urban_search/runs/urban10m_fov5_density10_20_seed1234_20261211_resume001",
+  "model": "best_model.zip",
+  "model_sha256": "c7ae81c8a5f4f5126e443780ec7c099d2b26461efa55f07e136b4aa6760e31a2",
+  "selected_by": "validation mean reward only",
+  "selected_step": 850680,
+  "gradient_updates_unchanged": true,
+  "training_stopped_before_test": true,
+  "validation": {
+    "split": "validation",
+    "episodes": 120,
+    "deterministic": false,
+    "policy": "author_dqn",
+    "density_fraction_bounds": [
+      0.1,
+      0.2
+    ],
+    "object_count_bounds_inclusive": [
+      230,
+      458
+    ],
+    "milestone_rule": "After termination, final found fraction is carried forward",
+    "mean_found_fraction": 0.07378494472084111,
+    "std_found_fraction": 0.13695663079524015,
+    "mean_reward": 7.703686507753919,
+    "std_reward": 14.957636096912815,
+    "mean_path_m": 137.41666666666666,
+    "std_path_m": 258.0843970921314,
+    "mean_steps": 14.741666666666667,
+    "std_steps": 25.80843970921314,
+    "mean_road_coverage": 0.019570431748800694,
+    "std_road_coverage": 0.02902580453898095,
+    "mean_invalid_moves": 0.0,
+    "std_invalid_moves": 0.0,
+    "mean_battery_exhausted": 0.0,
+    "std_battery_exhausted": 0.0,
+    "timesteps": 850680
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "backend": "Python/matplotlib",
+  "claim": "Under fixed highway geometry and corrected energy budget, prior greedy has the highest normalized discovery area; coverage greedy has a slightly higher final discovery; the tested approximate receding planner is weaker than prior greedy.",
+  "alignment": "not applicable: each figure is single-panel",
+  "visual_review": "All five curves, scene-mean uncertainty bands, legend, axis labels and terminal 750 tick checked in full and early-window figures.",
+  "source_warning_review": [
+    "300 dpi report PNG with editable PDF/SVG; no journal submission raster requested.",
+    "254 mm report width intentional.",
+    "Random generator is used only for paired bootstrap resampling of observed scene differences; no synthetic curve data."
+  ],
+  "integrity": "5000 episode records; no excluded scenes; all 751-step curves retained; early figure only changes axis window; 4494 original-environment replay actions matched.",
+  "uncertainty": "Pointwise 1.96 SEM across scenes; bootstrap 5000 resamples; no training seed intervals.",
+  "limits": "same geographic map; absolute public maps for planners versus encoded inputs for DQN; no return constraint; fixed candidate horizon approximation; actual consumed energy differs."
+}

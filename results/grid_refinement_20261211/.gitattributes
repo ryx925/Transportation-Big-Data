@@ -1,0 +1,2 @@
+# Matplotlib emits trailing spaces inside SVG path data; preserve source hashes.
+figures/*.svg -whitespace

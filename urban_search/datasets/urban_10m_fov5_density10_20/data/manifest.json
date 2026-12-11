@@ -1,0 +1,43 @@
+{
+  "grid_shape": [
+    96,
+    96
+  ],
+  "cell_size_m": 10,
+  "area_side_m": 960,
+  "fov_cells": 5,
+  "eligible_target_cells": 2293,
+  "target_fraction_bounds": [
+    0.1,
+    0.2
+  ],
+  "object_count_bounds_inclusive": [
+    230,
+    458
+  ],
+  "count_rule": "round Normal(100*M/683,30*M/683), rejection within ceil(0.1*M)..floor(0.2*M)",
+  "noise_rule": "position sigma doubled in cells; FP probability per cell divided by four; FN unchanged",
+  "binary_target_semantics": "occupied 10 m road cell, not physical crack count; same density, not same disease locations",
+  "split_type": "independent layouts on same geography; train/validation/test disjoint",
+  "splits": {
+    "train": {
+      "episodes": 10000,
+      "object_count_min": 230,
+      "object_count_max": 458,
+      "object_count_mean": 341.5779
+    },
+    "validation": {
+      "episodes": 120,
+      "object_count_min": 230,
+      "object_count_max": 457,
+      "object_count_mean": 340.8666666666667
+    },
+    "test": {
+      "episodes": 1000,
+      "object_count_min": 230,
+      "object_count_max": 458,
+      "object_count_mean": 341.882
+    }
+  },
+  "all_object_layouts_unique": true
+}

@@ -1,0 +1,158 @@
+{
+  "dqn": [
+    {
+      "key": "highway20",
+      "scene": "\u9ad8\u901f",
+      "version": "20\u7c73",
+      "cell_m": 20,
+      "fov_cells": 11,
+      "fov_m": 220,
+      "training_steps": 4362984,
+      "selected_step": 3752496,
+      "move_energy": 0.2,
+      "nominal_range_m": 7500.0,
+      "episodes": 1000,
+      "immediate_land_fraction": 0.002,
+      "mean_found_fraction": 0.900627935288927,
+      "std_found_fraction": 0.12558404064325498,
+      "mean_path_m": 1392.22,
+      "mean_steps": 77.966,
+      "mean_road_coverage": 0.6084092140921409,
+      "mean_battery_exhausted": 0.025,
+      "mean_reward": 125.59892652807903,
+      "mean_invalid_moves": 7.38
+    },
+    {
+      "key": "highway10_oldenergy",
+      "scene": "\u9ad8\u901f",
+      "version": "10\u7c73\uff0f\u65e7\u7535\u91cf",
+      "cell_m": 10,
+      "fov_cells": 5,
+      "fov_m": 50,
+      "training_steps": 2880444,
+      "selected_step": 2672136,
+      "move_energy": 0.2,
+      "nominal_range_m": 3750.0,
+      "episodes": 1000,
+      "immediate_land_fraction": 0.566,
+      "mean_found_fraction": 0.2131756867128627,
+      "std_found_fraction": 0.31516335268995715,
+      "mean_path_m": 222.13,
+      "mean_steps": 23.596,
+      "mean_road_coverage": 0.06632530120481929,
+      "mean_battery_exhausted": 0.002,
+      "mean_reward": 28.82838129890131,
+      "mean_invalid_moves": 0.385
+    },
+    {
+      "key": "highway10",
+      "scene": "\u9ad8\u901f",
+      "version": "10\u7c73\uff0f\u4fee\u6b63\u7535\u91cf",
+      "cell_m": 10,
+      "fov_cells": 5,
+      "fov_m": 50,
+      "training_steps": 2918604,
+      "selected_step": 2762208,
+      "move_energy": 0.1,
+      "nominal_range_m": 7500.0,
+      "episodes": 1000,
+      "immediate_land_fraction": 0.577,
+      "mean_found_fraction": 0.21340580811075802,
+      "std_found_fraction": 0.314812789446754,
+      "mean_path_m": 236.25,
+      "mean_steps": 27.041,
+      "mean_road_coverage": 0.06526936316695353,
+      "mean_battery_exhausted": 0.007,
+      "mean_reward": 25.380405578480374,
+      "mean_invalid_moves": 2.423
+    },
+    {
+      "key": "urban20",
+      "scene": "\u57ce\u5e02",
+      "version": "20\u7c73",
+      "cell_m": 20,
+      "fov_cells": 11,
+      "fov_m": 220,
+      "training_steps": 4362984,
+      "selected_step": 3472776,
+      "move_energy": 0.2,
+      "nominal_range_m": 7500.0,
+      "episodes": 1000,
+      "immediate_land_fraction": 0.236,
+      "mean_found_fraction": 0.4084364041717722,
+      "std_found_fraction": 0.32153199290993023,
+      "mean_path_m": 933.28,
+      "mean_steps": 66.506,
+      "mean_road_coverage": 0.1812152269399707,
+      "mean_battery_exhausted": 0.04,
+      "mean_reward": 29.05219638438967,
+      "mean_invalid_moves": 18.882
+    },
+    {
+      "key": "urban10",
+      "scene": "\u57ce\u5e02",
+      "version": "10\u7c73\uff0f\u4fee\u6b63\u7535\u91cf",
+      "cell_m": 10,
+      "fov_cells": 5,
+      "fov_m": 50,
+      "training_steps": 2310444,
+      "selected_step": 850680,
+      "move_energy": 0.1,
+      "nominal_range_m": 7500.0,
+      "episodes": 1000,
+      "immediate_land_fraction": 0.759,
+      "mean_found_fraction": 0.06062992713404468,
+      "std_found_fraction": 0.13575877991300256,
+      "mean_path_m": 112.8,
+      "mean_steps": 14.993,
+      "mean_road_coverage": 0.015563017880505887,
+      "mean_battery_exhausted": 0.001,
+      "mean_reward": 3.3896860764653334,
+      "mean_invalid_moves": 2.714
+    }
+  ],
+  "highway_baselines": [
+    {
+      "method": "\u9010\u884c\u8986\u76d6",
+      "before20m": 0.9999336073355349,
+      "after10m": 0.5703085691141555
+    },
+    {
+      "method": "\u8d2a\u5fc3\u8986\u76d6",
+      "before20m": null,
+      "after10m": 0.9978208371076446
+    },
+    {
+      "method": "\u5148\u9a8c\u8d2a\u5fc3",
+      "before20m": null,
+      "after10m": 0.9971874561313324
+    },
+    {
+      "method": "\u6eda\u52a8\u89c4\u5212",
+      "before20m": null,
+      "after10m": 0.9214853129388655
+    },
+    {
+      "method": "DQN",
+      "before20m": 0.900627935288927,
+      "after10m": 0.21340580811075802
+    },
+    {
+      "method": "\u8868\u683cQ-learning\uff0850\u4e07\u6b65\u5386\u53f2\u5b9e\u9a8c\uff09",
+      "before20m": 0.14115559381857326,
+      "after10m": null
+    }
+  ],
+  "stop": {
+    "status": "stopped_by_user",
+    "timesteps": 2310444,
+    "gradient_updates": 2031360,
+    "target_timesteps": 2918604,
+    "remaining_timesteps": 608160,
+    "model": "last_model.zip",
+    "replay": "last_replay.pkl",
+    "checkpoint_verified": true,
+    "exact_continuation": false,
+    "frozen_best_model_test_output": "urban_search/results/urban10m_stopped_test_20261211"
+  }
+}

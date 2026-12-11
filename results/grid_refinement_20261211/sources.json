@@ -1,0 +1,350 @@
+[
+  {
+    "source": "results/grid_refinement_comparison_20261211/summary.json",
+    "file": "dqn_and_training_summary.json",
+    "source_sha256": "6d534049b81b45e0352b915120ee18ec709febcc913384a5df2dc8d9ab14844c",
+    "bytes": 4632
+  },
+  {
+    "source": "results/grid_refinement_comparison_20261211/validation_curve_data.csv",
+    "file": "validation_curve_data.csv",
+    "source_sha256": "50674b8663c08deddbb0a0dee1138d57f45554d58afed5261ebb5f0131e6fc17",
+    "bytes": 87612
+  },
+  {
+    "source": "results/ppt_revision_20261211/build/urban_comparison.json",
+    "file": "urban_paired_summary.json",
+    "source_sha256": "f2c0cab28d61f705026e805378f0a2b4ce27aa1d905235b6f9f7dd4b13de47bc",
+    "bytes": 384
+  },
+  {
+    "source": "results/ppt_revision_20261211/assets/urban_discovery_curves.csv",
+    "file": "urban_discovery_curves.csv",
+    "source_sha256": "cc6c8efbd2bb406ac5419e2e99416161618404bcd6c9b986ab99fa752cb17524",
+    "bytes": 56348
+  },
+  {
+    "source": "results/ppt_revision_20261211/assets/validation_curves.png",
+    "file": "figures/validation_curves.png",
+    "source_sha256": "a9d532c86bbc9ae4c5b6da3539ef5ec15e8150819d541cb7059c600976e5e01a",
+    "bytes": 265105
+  },
+  {
+    "source": "results/ppt_revision_20261211/assets/validation_curves.svg",
+    "file": "figures/validation_curves.svg",
+    "source_sha256": "4bb34964edf0ffb2bad10f852dc986964ae7a474ae8afc088af47ec696aa7c06",
+    "bytes": 80809
+  },
+  {
+    "source": "results/ppt_revision_20261211/assets/dqn_results.png",
+    "file": "figures/dqn_results.png",
+    "source_sha256": "8875f8a290a6b5c7cb453d60187fcb621d2fd9e2e35c6d555d068fb1ca0b1cf6",
+    "bytes": 110864
+  },
+  {
+    "source": "results/ppt_revision_20261211/assets/dqn_results.svg",
+    "file": "figures/dqn_results.svg",
+    "source_sha256": "4207a6bab0b56bf8581789fee2cb6325bc811493efa2c75c181b15f039c49ab3",
+    "bytes": 16985
+  },
+  {
+    "source": "results/ppt_revision_20261211/assets/highway_row_comparison.png",
+    "file": "figures/highway_row_comparison.png",
+    "source_sha256": "acd8c4b974c046c586216dc2af2058d783a4a43c5d8a3632f4cd78e69c4f546e",
+    "bytes": 294789
+  },
+  {
+    "source": "results/ppt_revision_20261211/assets/highway_row_comparison.svg",
+    "file": "figures/highway_row_comparison.svg",
+    "source_sha256": "3b4311772b93b75336a0c5666e0da4ec05560bdd1b91069af8928a36c7e8a8eb",
+    "bytes": 151602
+  },
+  {
+    "source": "results/ppt_revision_20261211/assets/urban_row_comparison.png",
+    "file": "figures/urban_row_comparison.png",
+    "source_sha256": "0379d2b2d8104007877c7bdf9f012fa2cb106cb74390bf7b684b2173fe69d4d0",
+    "bytes": 147915
+  },
+  {
+    "source": "results/ppt_revision_20261211/assets/urban_row_comparison.svg",
+    "file": "figures/urban_row_comparison.svg",
+    "source_sha256": "defeab6a5399385713020904c343ff5c498dc4d04906ea20b7a06c35cbb1dfe7",
+    "bytes": 91864
+  },
+  {
+    "source": "results/ppt_revision_20261211/assets/highway_targets.png",
+    "file": "figures/highway_targets.png",
+    "source_sha256": "bb500d7c732c91b6756946c8935c850f6f8795a510987237db138480910ba1a7",
+    "bytes": 70501
+  },
+  {
+    "source": "results/ppt_revision_20261211/assets/highway_targets.svg",
+    "file": "figures/highway_targets.svg",
+    "source_sha256": "6a0be787482571720b3823c1c08e48da8131ba13910c2956883bb8c73dfee88d",
+    "bytes": 18962
+  },
+  {
+    "source": "results/ppt_revision_20261211/assets/urban_targets.png",
+    "file": "figures/urban_targets.png",
+    "source_sha256": "2b9c88e0974344ecd3e6f546521f413f9f064dc438d53f1826da8c9a5bbc43e5",
+    "bytes": 100672
+  },
+  {
+    "source": "results/ppt_revision_20261211/assets/urban_targets.svg",
+    "file": "figures/urban_targets.svg",
+    "source_sha256": "bb6cfabb9caa55dfff9da2c397720b9aef60d0b308e6def5ed148853fda87a0e",
+    "bytes": 43565
+  },
+  {
+    "source": "results/ppt_revision_20261211/assets/highway_prior.png",
+    "file": "figures/highway_prior.png",
+    "source_sha256": "6e82d0fd653d20d00f25c14fc2d5d309fd760b5b66ca36c3437e3685230d9967",
+    "bytes": 61099
+  },
+  {
+    "source": "results/ppt_revision_20261211/assets/highway_prior.svg",
+    "file": "figures/highway_prior.svg",
+    "source_sha256": "7dc66f0838329a66e94f76c7efc479c078dae48a4f3652163902357514fda050",
+    "bytes": 9448
+  },
+  {
+    "source": "results/ppt_revision_20261211/assets/urban_visibility5.png",
+    "file": "figures/urban_visibility5.png",
+    "source_sha256": "003e1d08e089c6f1fdb3d6e25a6f837522aa70d0710bd9cac56dbab50644a3ff",
+    "bytes": 55826
+  },
+  {
+    "source": "results/ppt_revision_20261211/assets/urban_visibility5.svg",
+    "file": "figures/urban_visibility5.svg",
+    "source_sha256": "fec30d79af647646aeb73983fabfc43c9d14fddd9d476f92ae97d0c015962c72",
+    "bytes": 12659
+  },
+  {
+    "source": "results/ppt_revision_20261211/assets/immediate_land.png",
+    "file": "figures/immediate_land.png",
+    "source_sha256": "6cdae4ee45d49b16160548b023ab70439a0650cc846db4b9a58480fbfeb30f53",
+    "bytes": 95137
+  },
+  {
+    "source": "results/ppt_revision_20261211/assets/immediate_land.svg",
+    "file": "figures/immediate_land.svg",
+    "source_sha256": "9c4fec9bbf501ef02bc07fc9143a8b84f25ed5234e5311a307855973caf24e90",
+    "bytes": 7834
+  },
+  {
+    "source": "urban_search/results/urban10m_row_coverage_20261211_complete/routes.json",
+    "file": "urban_row/routes.json",
+    "source_sha256": "dc7a821c944b6d49c2d2159e8f55ed2ceccb5d17f84b1c2e2eb4e1263db556fe",
+    "bytes": 34868
+  },
+  {
+    "source": "urban_search/results/urban10m_row_coverage_20261211_complete/row_coverage_episodes.json",
+    "file": "urban_row/row_coverage_episodes.json.gz",
+    "source_sha256": "18260e3ac111e4eb1e4c938b3611d57f74eabb9ead6084511428a9f39ca8b852",
+    "bytes": 653119
+  },
+  {
+    "source": "urban_search/results/urban10m_row_coverage_20261211_complete/settings.json",
+    "file": "urban_row/settings.json",
+    "source_sha256": "81bf37f3a318277f09a8aa7f1d0050ff5e6b0db3f1e10ae3e441934904e8a5c4",
+    "bytes": 440
+  },
+  {
+    "source": "urban_search/results/urban10m_row_coverage_20261211_complete/status.json",
+    "file": "urban_row/status.json",
+    "source_sha256": "e3930b8c0494cde391fca6cb24f8aa78ced43ded227fbdbef95d0a0461dadb80",
+    "bytes": 78
+  },
+  {
+    "source": "urban_search/results/urban10m_row_coverage_20261211_complete/summary.json",
+    "file": "urban_row/summary.json",
+    "source_sha256": "e0324f33a9e034ebe3e7ff1861cddb64e1530cd659967e09ab0f8fc023bd94b9",
+    "bytes": 230
+  },
+  {
+    "source": "urban_search/results/urban10m_frozen_curves_20261211/dqn_episodes.json",
+    "file": "urban_dqn/dqn_episodes.json.gz",
+    "source_sha256": "2c8a53bd60b4e1ceb406dce119a4372e429bc916efaac8fe18bce331173b84b1",
+    "bytes": 180606
+  },
+  {
+    "source": "urban_search/results/urban10m_frozen_curves_20261211/provenance.json",
+    "file": "urban_dqn/provenance.json",
+    "source_sha256": "1154663a39b9a7e1e3ff84b6f9665a70e1eaee54bce7d782be55f3b75f59ff82",
+    "bytes": 319
+  },
+  {
+    "source": "urban_search/results/urban10m_frozen_curves_20261211/status.json",
+    "file": "urban_dqn/status.json",
+    "source_sha256": "058af8f5b75f17575afe0a031da918327e53ffbcab201618f435ba987845a234",
+    "bytes": 59
+  },
+  {
+    "source": "urban_search/results/urban10m_frozen_curves_20261211/summary.json",
+    "file": "urban_dqn/summary.json",
+    "source_sha256": "910a08467d872a391e397716c2e82e16d7dcabf05d22a3c5e957da97f0f2ebd2",
+    "bytes": 812
+  },
+  {
+    "source": "urban_search/results/urban10m_stopped_test_20261211/provenance.json",
+    "file": "urban_dqn_original/provenance.json",
+    "source_sha256": "f333f0f442f5abf12f28ddfe3f3f09563aa4449c7b7ca68b1dfadd3c610eeff3",
+    "bytes": 1263
+  },
+  {
+    "source": "urban_search/results/urban10m_stopped_test_20261211/status.json",
+    "file": "urban_dqn_original/status.json",
+    "source_sha256": "dbf79b007450087bfb61f4a153b14e4e97b7e09406d38233f9c3fe875ccdea19",
+    "bytes": 87
+  },
+  {
+    "source": "urban_search/results/urban10m_stopped_test_20261211/test_episodes.json",
+    "file": "urban_dqn_original/test_episodes.json.gz",
+    "source_sha256": "58615d60b2d8954899a10fef4e84fc409679ab2d72169497083374ebae7627cd",
+    "bytes": 56473
+  },
+  {
+    "source": "urban_search/results/urban10m_stopped_test_20261211/test_summary.json",
+    "file": "urban_dqn_original/test_summary.json",
+    "source_sha256": "910a08467d872a391e397716c2e82e16d7dcabf05d22a3c5e957da97f0f2ebd2",
+    "bytes": 812
+  },
+  {
+    "source": "highway_search/results/highway10m_energy01_five_baselines/checksums.json",
+    "file": "highway10/checksums.json",
+    "source_sha256": "d00fb28d3640641e7fea2006a6f6321471ca08b97eb15ff2b4090993b57286bc",
+    "bytes": 3866
+  },
+  {
+    "source": "highway_search/results/highway10m_energy01_five_baselines/comparison_summary.json",
+    "file": "highway10/comparison_summary.json",
+    "source_sha256": "0831d3f19f5e7610a7a5e9761de229c116c3d84eac3fc3a228f252c2910539ec",
+    "bytes": 10315
+  },
+  {
+    "source": "highway_search/results/highway10m_energy01_five_baselines/coverage_greedy_episodes.json",
+    "file": "highway10/coverage_greedy_episodes.json.gz",
+    "source_sha256": "4ebec07eed3985bbf67b9ed6079dece78ef4fac9124f7081b1ee89c075da4828",
+    "bytes": 2692663
+  },
+  {
+    "source": "highway_search/results/highway10m_energy01_five_baselines/coverage_greedy_settings.json",
+    "file": "highway10/coverage_greedy_settings.json",
+    "source_sha256": "55cc36da27d9d3f980858b5a4107cbcd2a1a5b5da72c57b29fa010674ecdbdb1",
+    "bytes": 2390
+  },
+  {
+    "source": "highway_search/results/highway10m_energy01_five_baselines/coverage_greedy_status.json",
+    "file": "highway10/coverage_greedy_status.json",
+    "source_sha256": "31faea9ff7560d020de3879f1b0c556405c35b97c2814b236a80e4237d7d5f8d",
+    "bytes": 82
+  },
+  {
+    "source": "highway_search/results/highway10m_energy01_five_baselines/discovery_comparison.collision.json",
+    "file": "highway10/discovery_comparison.collision.json",
+    "source_sha256": "69d090574c475c38af005dfefc8dc982e8004f65badd55b17b1019a1194db419",
+    "bytes": 549
+  },
+  {
+    "source": "highway_search/results/highway10m_energy01_five_baselines/discovery_comparison.text.json",
+    "file": "highway10/discovery_comparison.text.json",
+    "source_sha256": "c546b82977468d2bd40835ab14373753212a971db641dc4da84aee800c0af7be",
+    "bytes": 269
+  },
+  {
+    "source": "highway_search/results/highway10m_energy01_five_baselines/discovery_curves.csv",
+    "file": "highway10/discovery_curves.csv",
+    "source_sha256": "02f20c1752754fe060f49f57970055104d15481962e6c37def9f51fcceed0f2c",
+    "bytes": 150159
+  },
+  {
+    "source": "highway_search/results/highway10m_energy01_five_baselines/dqn_episodes.json",
+    "file": "highway10/dqn_episodes.json.gz",
+    "source_sha256": "5bee9229003f99cbd906d38289617919d20b8ed2e01833096bb5acc9f84c6306",
+    "bytes": 209593
+  },
+  {
+    "source": "highway_search/results/highway10m_energy01_five_baselines/early_discovery_comparison.collision.json",
+    "file": "highway10/early_discovery_comparison.collision.json",
+    "source_sha256": "3da5cbc035838deadc7edc78df3e3e32ddfc0fea612a50001542ea91bcf4ade2",
+    "bytes": 555
+  },
+  {
+    "source": "highway_search/results/highway10m_energy01_five_baselines/early_discovery_comparison.text.json",
+    "file": "highway10/early_discovery_comparison.text.json",
+    "source_sha256": "13a7adf187700d027e667d0e649dfb6f6f232958fdb7ff0024aa17fba6cc7bb1",
+    "bytes": 275
+  },
+  {
+    "source": "highway_search/results/highway10m_energy01_five_baselines/episode_metrics.csv",
+    "file": "highway10/episode_metrics.csv",
+    "source_sha256": "71b52c5acf3f25a22d2da5dad8a613a1685618bbf40b6be35f85f1aa0658933d",
+    "bytes": 378570
+  },
+  {
+    "source": "highway_search/results/highway10m_energy01_five_baselines/figure_contract_and_qa.json",
+    "file": "highway10/figure_contract_and_qa.json",
+    "source_sha256": "952cd50fb6ac5edc978621e89db690125b0a626ebaa256016a01ee22a5306c27",
+    "bytes": 1284
+  },
+  {
+    "source": "highway_search/results/highway10m_energy01_five_baselines/milestones.csv",
+    "file": "highway10/milestones.csv",
+    "source_sha256": "710f4b327ad04ab0b6f60e930b60a70a2964dc614f33e23e45897f144a35faf8",
+    "bytes": 845
+  },
+  {
+    "source": "highway_search/results/highway10m_energy01_five_baselines/original_env_replay.json",
+    "file": "highway10/original_env_replay.json",
+    "source_sha256": "d1cafa352328fb1a2773d387bf1542a1c1d3c5caebf05955655938be74c93960",
+    "bytes": 345
+  },
+  {
+    "source": "highway_search/results/highway10m_energy01_five_baselines/pairing_and_path_audit.json",
+    "file": "highway10/pairing_and_path_audit.json",
+    "source_sha256": "1adde5aa3b2884748484dbc3d720314519485313818a51928abdb061f4235642",
+    "bytes": 808
+  },
+  {
+    "source": "highway_search/results/highway10m_energy01_five_baselines/prior_and_reference_settings.json",
+    "file": "highway10/prior_and_reference_settings.json",
+    "source_sha256": "1dad0971635bedcf93936517d298fc6777a14f87ef67883bd981920d838a2633",
+    "bytes": 1629
+  },
+  {
+    "source": "highway_search/results/highway10m_energy01_five_baselines/prior_greedy_episodes.json",
+    "file": "highway10/prior_greedy_episodes.json.gz",
+    "source_sha256": "5f33c82ad72fe8ab82a078d8495dde29a5826d34db88dd4831b42cb4c11552f8",
+    "bytes": 2697122
+  },
+  {
+    "source": "highway_search/results/highway10m_energy01_five_baselines/receding_horizon_episodes.json",
+    "file": "highway10/receding_horizon_episodes.json.gz",
+    "source_sha256": "e90ea3ed72cb354295440e9232f323b8266143843caf5fcc000278ea0da2c945",
+    "bytes": 2047339
+  },
+  {
+    "source": "highway_search/results/highway10m_energy01_five_baselines/receding_horizon_settings.json",
+    "file": "highway10/receding_horizon_settings.json",
+    "source_sha256": "460de2a80f39aab1220b320bdc6a52dd7af5df69fa558e24121d7f60cdae4725",
+    "bytes": 2391
+  },
+  {
+    "source": "highway_search/results/highway10m_energy01_five_baselines/receding_horizon_status.json",
+    "file": "highway10/receding_horizon_status.json",
+    "source_sha256": "e9a4a651ec2e6930f87ee373dfe2a6a774a054cb08db818c164cea212b884701",
+    "bytes": 82
+  },
+  {
+    "source": "highway_search/results/highway10m_energy01_five_baselines/row_coverage_episodes.json",
+    "file": "highway10/row_coverage_episodes.json.gz",
+    "source_sha256": "f7563166953278139940d4baff70b3759209664c5b49ed1a5cb4e2199a41a66a",
+    "bytes": 2373783
+  },
+  {
+    "source": "highway_search/results/highway10m_energy01_five_baselines/source_audit.json",
+    "file": "highway10/source_audit.json",
+    "source_sha256": "b793916dd81eb18930b12a96dd6f93b4a66b0c3417d7906228db5b82cbd58cdd",
+    "bytes": 3871
+  }
+]
