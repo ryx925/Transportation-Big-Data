@@ -46,7 +46,7 @@ fig.savefig(OUT/'urban_comparison.png',dpi=300)
 fig.savefig(OUT/'urban_comparison.pdf')
 fig.savefig(OUT/'urban_comparison.svg')
 with (OUT/'discovery_curves.csv').open('w',newline='') as f:
-    w=csv.DictWriter(f,fieldnames=list(curves[0]));w.writeheader();w.writerows(curves)
+    w=csv.DictWriter(f,fieldnames=list(curves[0]),lineterminator="\n");w.writeheader();w.writerows(curves)
 diff=np.array([r['found_fraction']-d['found_fraction'] for r,d in zip(json.loads((SRC/'row_coverage_episodes.json').read_text()),json.loads((SRC/'dqn_episodes.json').read_text()))])
 summary['paired_row_minus_dqn']={'mean_percentage_points':float(diff.mean()*100),'ci95_halfwidth_percentage_points':float(diff.std(ddof=1)*1.96/np.sqrt(1000)*100)}
 (OUT/'summary.json').write_text(json.dumps(summary,indent=2))
