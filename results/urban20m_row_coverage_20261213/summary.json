@@ -1,0 +1,22 @@
+{
+  "row_coverage": {
+    "episodes": 1000,
+    "mean_found_fraction": 0.6364289284890822,
+    "mean_steps": 375.0,
+    "mean_path_m": 7500.0,
+    "mean_road_coverage": 0.5847027818448025,
+    "mean_battery_exhausted": 1.0
+  },
+  "dqn": {
+    "episodes": 1000,
+    "mean_found_fraction": 0.4084364041717722,
+    "mean_steps": 66.506,
+    "mean_path_m": 933.28,
+    "mean_road_coverage": 0.1812152269399707,
+    "mean_battery_exhausted": 0.04
+  },
+  "paired_row_minus_dqn": {
+    "mean_percentage_points": 22.79925243173099,
+    "ci95_halfwidth_percentage_points": 2.6915974670626053
+  }
+}

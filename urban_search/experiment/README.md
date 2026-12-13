@@ -74,3 +74,7 @@ python urban_search/experiment/run.py --resume-from 已完成训练目录 --step
 [设计、病害与先验、网络及超参数](../../docs/grid_refinement/DESIGN.md)；[训练状态与独立测试](../../docs/grid_refinement/RESULTS.md)。
 
 城市10米逐行覆盖已补齐1000个场景：发现率23.43%，平均750步；对应冻结DQN为6.06%、14.99步。原文试跑说明仅描述迁移时检查，正式结果以此索引为准。
+
+## 城市20米逐行覆盖补测（2026-12-13）
+
+已补齐原20米、11×11视野、每步耗电0.2条件下的1000场景对照：[结果与曲线](../../results/urban20m_row_coverage_20261213/README.md)。逐行覆盖63.64%、375步；DQN40.84%、66.51步。使用原历史环境与冻结模型，未重新训练。运行入口`evaluate_urban20m.py`，输出须为新目录；`report_urban20m.py`整理归档与曲线。

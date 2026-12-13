@@ -1,0 +1,21 @@
+{
+  "cell_m": 20,
+  "grid": [
+    48,
+    48
+  ],
+  "fov": 11,
+  "battery": 75,
+  "flying_cost": 0.2,
+  "landing_cost": 0.2,
+  "cap": 375,
+  "seed": 1234,
+  "cache_parity_actions": 1125,
+  "paired_layouts": 1000,
+  "dqn_reference_all_matched": true,
+  "training_unchanged": true,
+  "selected_model_step": 3472776,
+  "model_sha256": "f412c675466521da064b755d06b1c112ebfc256fce5e410cee0c2e850db35670",
+  "planner_uses_truth_or_prior": false,
+  "dataset": "/mnt/d/Transportation Big Data/urban_search/datasets/urban_density10_20_20261101"
+}

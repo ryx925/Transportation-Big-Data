@@ -12,11 +12,11 @@ from row_coverage import RowCoveragePlanner,path_actions
 class VisibleGreedy(PriorGreedy):
     def __init__(self,road,allowed,prior,visibility,coverage=False):
         super().__init__(road,allowed,prior)
-        self.coverage=coverage;self.visibility=visibility
+        self.coverage=coverage;self.visibility=visibility;self.radius=visibility.shape[-1]//2
         if coverage:self.weights=self.road.astype(float)
         h,w=road.shape;self.footprints=[];src=[];dst=[]
         for n,(r,c) in enumerate(self.cells):
-            coords=np.argwhere(visibility[r,c])-2+np.array([r,c])
+            coords=np.argwhere(visibility[r,c])-self.radius+np.array([r,c])
             ids=coords[:,0]*w+coords[:,1];self.footprints.append(ids)
             src.extend([n]*len(ids));dst.extend(ids)
         self.views=csr_matrix((np.ones(len(dst)),(src,dst)),shape=(len(self.cells),h*w))
@@ -26,7 +26,7 @@ class VisibleGreedy(PriorGreedy):
         flat[self.footprints[self.index[r,c]]]*=0 if self.coverage else self.miss_decay
         if not self.coverage:
             for i,j in np.argwhere(local_detection&self.visibility[r,c]):
-                flat[(r+int(i)-2)*self.road.shape[1]+c+int(j)-2]=0
+                flat[(r+int(i)-self.radius)*self.road.shape[1]+c+int(j)-self.radius]=0
 
     def act(self,position,battery,flying_cost):
         if self.route:return self.route.pop(0)
@@ -69,7 +69,7 @@ class VisibleRolling(VisibleGreedy):
 
 class VisibleRowPlanner(RowCoveragePlanner):
     def __init__(self,allowed,road,visibility):
-        super().__init__(allowed,road,fov=5)
+        super().__init__(allowed,road,fov=int(visibility.shape[-1]))
         self.helper=VisibleGreedy(road,allowed,np.zeros_like(road),visibility,coverage=True)
 
     def mark(self,covered,cell):

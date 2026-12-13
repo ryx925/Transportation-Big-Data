@@ -1,0 +1,27 @@
+[
+  {
+    "file": "dqn_episodes.json.gz",
+    "source": "urban_search/results/urban20m_row_dqn_20261213/dqn_episodes.json",
+    "sha256": "45c16d01fec2174b3396b9f258eb9de4b612f12363e197cd224b9372b544ced8"
+  },
+  {
+    "file": "row_coverage_episodes.json.gz",
+    "source": "urban_search/results/urban20m_row_dqn_20261213/row_coverage_episodes.json",
+    "sha256": "f460beae18fef742991e10011c29454f33e490a9e7994858dd1d1617f1431767"
+  },
+  {
+    "file": "settings.json",
+    "source": "urban_search/results/urban20m_row_dqn_20261213/settings.json",
+    "sha256": "0578bbdd89e469f750b2553f07ad872b80b8491fce3e7f624ff8fe6790e5a8d4"
+  },
+  {
+    "file": "status.json",
+    "source": "urban_search/results/urban20m_row_dqn_20261213/status.json",
+    "sha256": "950f212a877f0a4d4e57db49d082823f79bb87f7ed1b80b573f81d846d01a78d"
+  },
+  {
+    "file": "evaluation_summary.json",
+    "source": "urban_search/results/urban20m_row_dqn_20261213/summary.json",
+    "sha256": "07fa113ca749117a70231bdaca254a0f366460274a2d2a5b0f6bc56c57bb6fa9"
+  }
+]
